@@ -5,19 +5,24 @@
 \section{Hypergraph states \& Boolean functions}
 % =====================================================================
 
-\begin{frame}{Hypergraph states}
+
+\begin{frame}{How do we create many-body magical states?}
   \begin{columns}[c]
-    \column{0.56\textwidth}
+    \column{0.5\textwidth}
+    \vspace{0.5cm}
+    
+    \textbf{GRAPH STATES}
     \begin{itemize}
-      \item Graph state: $CZ$ on each edge of $\ket{+}^{\otimes n}$ \ $\to$ stabilizer.
-      \item Hypergraph state: $C^{k-1}Z$ on each hyperedge of $k$ vertices.
-      \item $k\ge3$: CCZ etc.\ are non-Clifford $\Rightarrow$ \alert{magic}.
-      \item Flexible family: entanglement from the graph, magic from the hyperedges.
+      \item $G = \{V,E\}$ with $n$ vertices $V$ and edges $E$.
+      \item n-qubit graph state:
+      \begin{equation}
+          |\Psi_G\rangle := \prod_{\substack{i_1,i_2\in V\\
+\{i_1,i_2\}\in E}}CZ_{i_1,i_2}H^{\otimes n}|0\rangle^{\otimes n}
+      \end{equation}
+    \item $CZ,H\in$ Clifford Group $\Rightarrow$ Stabilizer states
     \end{itemize}
-    \intuition{edges = cheap entanglement; hyperedges = where the magic comes in.}
-    \column{0.4\textwidth}
     \centering
-    \begin{tikzpicture}[scale=1.15,v/.style={circle,fill=stab,inner sep=2.2pt}]
+      \begin{tikzpicture}[scale=1.15,v/.style={circle,fill=stab,inner sep=2.2pt}]
       \coordinate (a) at (0,0); \coordinate (b) at (1.6,0);
       \coordinate (c) at (0.8,1.35); \coordinate (d) at (2.4,1.35);
       \fill[magic!25,rounded corners=6pt] ($(a)+(-0.25,-0.2)$) -- ($(b)+(0.3,-0.2)$) -- ($(c)+(0,0.32)$) -- cycle;
@@ -26,88 +31,105 @@
       \node[magic,font=\scriptsize] at (0.8,0.45) {CCZ};
       \node[font=\scriptsize] at (2.25,0.55) {CZ};
     \end{tikzpicture}
-
-    \small $f(x)=x_1x_2x_3+x_2x_4$
-  \end{columns}
-\end{frame}
-
-\begin{frame}{States as sign patterns on the hypercube}
-  \begin{columns}[c]
-    \column{0.55\textwidth}
-    \[\ket\Psi=2^{-n/2}\sum_{x}(-1)^{f(x)}\ket{x},\quad f(x)=\sum_{e}\prod_{i\in e}x_i\]
+    \pause
+    \column{0.54\textwidth}
+    \textbf{HYPERGRAPH STATES}
     \begin{itemize}
-      \item $\deg f\le2$ (quadratic) $\Rightarrow$ stabilizer state (set $Q$, almost as big as STAB).
-      \item Overlap = counting sign agreements:
-      \[\braket{\Psi|\Psi'}=1-2^{1-n}\,\wt(f+f')\]
-      \item \textbf{Nonquadraticity} $\chi(f)$: fewest sign flips to make $f$ quadratic.
+      \item $\tilde{G} = \{V,E\}$ with $n$ vertices $V$ and hyperedges $E$.
+      \item Hyperedges can contain $k\geq2$ vertices!
+      \item n-qubit hypergraph state:
+      \begin{equation}
+          |\Psi_G\rangle := \prod_{\substack{i_1,\ldots,i_k\in V\\
+\{i_1,\ldots,i_k\}\in E}} C^{k-1}Z_{i_1...i_k}H^{\otimes n}|0\rangle^{\otimes n}
+      \end{equation}
+      \item $C^{k-1}Z\notin$ Clifford Group for $k>2$$\Rightarrow$ Magic
     \end{itemize}
-    \column{0.42\textwidth}
-    \centering
-    \begin{tikzpicture}[scale=1.5,v/.style={circle,inner sep=2.4pt}]
-      \foreach \x/\y/\z in {0/0/0,1/0/0,0/1/0,1/1/0,0/0/1,1/0/1,0/1/1,1/1/1}
-        \coordinate (c\x\y\z) at ({\x+0.45*\y},{\z+0.35*\y});
-      \draw[gray] (c000)--(c100)--(c110)--(c010)--cycle (c001)--(c101)--(c111)--(c011)--cycle
-        (c000)--(c001) (c100)--(c101) (c110)--(c111) (c010)--(c011);
-      \foreach \p/\l in {c000/000,c100/100,c010/010,c110/110,c001/001,c101/101,c011/011}
-        {\node[v,fill=stab] at (\p) {}; \node[font=\tiny,anchor=north east] at (\p) {\l};}
-      \node[v,fill=magic] at (c111) {}; \node[font=\tiny,anchor=south west,magic] at (c111) {111};
-      \node[font=\scriptsize,stab] at (0.75,-0.35) {$+$ \ sign};
-      \node[font=\scriptsize,magic] at (1.55,1.6) {$-$ sign};
-    \end{tikzpicture}
-
-    \small $\mathrm{CCZ}\ket{+++}$: $f=x_1x_2x_3$ flips only the sign of $\ket{111}$.
+    \orangebox{Hypergraphs states - Family of many-body magic states}
   \end{columns}
-  \vspace{0.3em}
-  \intuition{a quantum question (overlap with stabilizer states) becomes a classical one: Hamming distance between Boolean functions.}
 \end{frame}
 
-\begin{frame}{Magic from nonquadraticity}
-  \begin{alertblock}{Key bound}
-    \[\Dmin(\Psi)\ \le\ -\log\max_{q\in Q}|\braket{\Psi|q}|^2\ =\ -2\log\!\big(1-2^{1-n}\chi(f)\big)\]
-  \end{alertblock}
-  \centering
-  \begin{tikzpicture}[c/.style={draw,minimum size=6mm,font=\small}]
+\begin{frame}{From hypergraphs to Boolean functions}
+$$|\Psi_G\rangle := \prod_{\substack{i_1,\ldots,i_k\in V\\
+\{i_1,\ldots,i_k\}\in E}} C^{k-1}Z_{i_1...i_k}H^{\otimes n}|0\rangle^{\otimes n} \Longrightarrow\ket\Psi=2^{-n/2}\sum_{x\in Z_2^n}(-1)^{f(x)}\ket{x}$$
+\orangebox{\centering \textbf{Boolean function} 
+$$f(x):Z^n_2 \Rightarrow Z_2 \quad \qquad f(x) = \sum_{\substack{i_1,\ldots,i_k\in V\\
+\{i_1,\ldots,i_k\}\in E}}x_{i_1}\ldots,x_{i_k}$$}
+    \begin{itemize}
+        %\item \textbf{Hypergraph}: $2^{2n-1}$ possibilities
+        \item \textbf{Quadratic states} ($Q$): only quadratic terms $f(x) = \sum x_{i_1}\cdot x_{i_2}$
+        \begin{itemize}
+            \item Lineal terms $x_i \Rightarrow Z$ gates. Quadratic states are graph states with additional phases
+            \item $Q\subsetneq STAB$, but close...
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+\begin{frame}{Magic properties of hypergraph states I}
+\begin{equation}
+    \langle \Psi | \Psi' \rangle = 2^{-n} \sum_{x \in \mathbb{Z}_2^n} (-1)^{f(x) + f'(x)} = 1 - 2^{1-n} \mathrm{wt}(f + f')
+\end{equation}
+\orangebox{\textbf{Hamming weight}:$\mathrm{wt}(f)$. $\mathrm{wt}(f+f')$ measures the number of mismatches between $f$ and $f'$}
+
+\pause
+\begin{columns}[c]
+    \column{0.45\textwidth}
+    
+    \centering \textbf{Nonquadraticity of $f$}
+    \begin{equation}
+        \chi(f) :=\min_{\text{quadratic }f'}\mathrm{wt}(f + f') 
+    \end{equation}
+
+    \column{0.45\textwidth}
+    \begin{tikzpicture}[c/.style={draw,minimum size=6mm,font=\small}]
     \node[font=\small,anchor=east] at (-0.2,0) {$f=x_1x_2x_3$};
-    \node[font=\small,anchor=east] at (-0.2,-0.75) {nearest quadratic $f'=0$};
+    \node[anchor=east,font=\scriptsize,align=right]
+    at (-0.3,-0.7) {nearest\\quadratic $f'$};
     \foreach \i in {0,...,7}{
       \node[c] at (\i*0.65,0) {\ifnum\i=7 1\else 0\fi};
       \node[c] at (\i*0.65,-0.75) {0};
       \node[font=\tiny,gray] at (\i*0.65,0.5) {\pgfmathparse{int(\i)}\pgfmathresult};}
     \draw[magic,very thick,rounded corners] (7*0.65-0.38,-1.13) rectangle (7*0.65+0.38,0.38);
-    \node[magic,font=\small,anchor=west] at (5.0,-0.38) {$\chi(f)=1$ mismatch};
-  \end{tikzpicture}
-  \vspace{0.3em}
-
-  \small overlap $=1-2^{1-3}\cdot1=\tfrac34$ \ $\Rightarrow$ \ $\Dmin\le\log\tfrac{16}{9}\approx0.83$ \quad (= exact value for $\mathrm{CCZ}\ket{+++}$)
-  \vspace{0.3em}
-  \begin{itemize}
-    \item Replaces an optimisation over $2^{\Theta(n^2)}$ stabilizer states by a problem from \alert{coding theory} (second-order Reed--Muller codes $RM(2,n)$).
-    \item Works for strongly entangled states of any size.
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{What coding theory tells us}
-  \begin{columns}[c]
-    \column{0.45\textwidth}
-    \centering
-    \begin{tikzpicture}[scale=0.62]
-      \foreach \x/\y in {0/0,2/0,4/0,1/1.7,3/1.7,0/3.4,2/3.4,4/3.4}{
-        \fill[stab!15] (\x,\y) circle (0.8);}
-      \foreach \x/\y in {0/0,2/0,4/0,1/1.7,3/1.7,0/3.4,2/3.4,4/3.4}{
-        \fill[stab] (\x,\y) circle (2pt);}
-      \fill[magic] (2,1.13) circle (2.5pt) node[below,font=\scriptsize,magic]{$f$};
-      \draw[magic,densely dotted,thick] (2,1.13)--(1,1.7);
-      \node[font=\scriptsize,align=center] at (2,-1.55) {dots: quadratic functions (stabilizer)\\$f$ far from all of them = high magic};
-    \end{tikzpicture}
-    \column{0.52\textwidth}
-    \small
-    \begin{itemize}
-      \item Largest possible $\chi(f)$ = covering radius of $RM(2,n)$ \\ $\Rightarrow$ for \emph{every} hypergraph state the bound is $\le n-3.9$.
-      \item Some hypergraph state reaches $\approx n-2\log n$ (as Haar) --- but \alert{non-constructive}.
-      \item Best explicit (Welch function, degree 3): only $\approx0.5n$.
-    \end{itemize}
-    \begin{block}{Open}
-      \small Explicit, scalable states with nearly maximal magic. How big is the gap between $Q$ and STAB?
-    \end{block}
+    \node[magic,font=\small,anchor=north] at (7*0.65,-1.18) {$\chi(f)=1$ };
+\end{tikzpicture}
+  
   \end{columns}
+  \pause
+  Remembering $Q\subsetneq STAB$ and $\mathfrak{D}_{\min}(\Psi) =-\log \max_{\phi \in STAB} |\langle \Psi | \phi \rangle|^2$.
+  \begin{alertblock}{Key bound}
+    \begin{equation}
+    \mathfrak{D}_{\min}(\Psi) \le -\log \max_{q \in Q} |\langle \Psi | q \rangle|^2 = -2 \log(1 - 2^{1-n}\chi(f))
+    \label{eq:Dmin_chi1}
+\end{equation}
+
+  \end{alertblock}
+
+\end{frame}
+\begin{frame}{Magic properties of hypergraph states II}
+\begin{columns}[c]
+\vspace{1.4cm}
+    \column{0.49\textwidth}
+
+    \textbf{Upper Bound}\\
+    From Carlet and Mesnager (2007) we get an upper bound for $\max \chi(f)$ such that,
+\begin{equation}
+    \mathfrak{D}_{\min}(\Psi) \le n - \log 15 + o(1).
+\end{equation}
+\orangebox{$\mathfrak{D}_{\min}(\Psi)\lesssim n-3.9$ for high n-value}
+\pause
+    \column{0.52\textwidth}
+\textbf{Lower Bound}\\
+    From Cohen and Litsyn (1992) we get an lower bound for $\max \chi(f)$, such that $\exists|\Psi\rangle$ hypergraph 
+\begin{equation}
+   -\log \max_{q \in Q} |\langle \Psi | q \rangle|^2 \ge n - 2\log n - \log \ln 2 + o(1)
+\end{equation}
+And $\mathfrak{D}_{\min}(\Psi) \simeq -\log \max_{q \in Q} |\langle \Psi | q \rangle|^2$ for high-magic regime.
+
+\end{columns}
+\pause
+\begin{block}{Welch function -- Boolean function with the largest nonquadraticity}
+\begin{equation}
+    \mathfrak{D}_{\min}(\Psi_{\mathrm{W}}) \le -\log \max_{q \in Q} |\langle \Psi_{\mathrm{W}} | q \rangle|^2 \approx 0.5n.
+\end{equation}
+\end{block}
+
+How can we construct a many-body magical state with magic $\approx n$?
 \end{frame}
