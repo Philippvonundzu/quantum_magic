@@ -35,3 +35,55 @@
     \item Constraint on each group $\Rightarrow\sum_P\alpha_P^2\le2^n+1$ $\Rightarrow$ $1+R\le\sqrt{2^n(2^n+1)}$.
   \end{itemize}
 \end{frame}
+
+
+\begin{frame}{Back-up slides: Boolean function of an hypergraph}
+
+\orangebox{
+\[
+|\Psi_G\rangle :=
+\prod_{\substack{
+i_1,\ldots,i_k\in V\\
+\{i_1,\ldots,i_k\}\in E
+}}
+C^{k-1}Z_{i_1,\ldots,i_k}
+H^{\otimes n}|0\rangle^{\otimes n}
+\Rightarrow |\Psi_G\rangle =
+2^{-n/2}\sum_{x\in\{0,1\}^n}
+(-1)^{f(x)}|x\rangle
+\]
+}
+where $
+f(x) =
+\sum_{\substack{
+i_1,\ldots,i_k\in V\\
+\{i_1,\ldots,i_k\}\in E
+}}
+x_{i_1}\cdots x_{i_k}
+$
+Effect of the Hadamard Gate:
+
+\[
+H^{\otimes n}|0\rangle^{\otimes n}
+=|+\rangle^{\otimes n}
+=\frac{1}{\sqrt{2^n}}
+\sum_{x\in\{0,1\}^n}|x\rangle
+\]
+
+The $C^{k-1}Z_{i_1,\ldots,i_k}$ gate adds a minus
+sign when all the $k$ selected qubits are in state 1.
+
+\[
+|\Psi_G\rangle := \prod_{\substack{i_1,\ldots,i_k\in V\\
+\{i_1,\ldots,i_k\}\in E}} C^{k-1}Z_{i_1...i_k}2^{-n/2} \sum_{x\in\{0,1\}^n}|x\rangle =2^{-n/2} \sum_{x\in\{0,1\}^n}(-1)^{x_{i_1,...,x_{i_k}}}|x\rangle = 
+\]
+\[ =2^{-n/2} \sum_{x\in\{0,1\}^n}(-1)^{\sum_{\substack{
+i_1,\ldots,i_k\in V\\
+\{i_1,\ldots,i_k\}\in E
+}}
+x_{i_1}\cdots x_{i_k}x_{i_1,...,x_{i_k}}}|x\rangle =
+2^{-n/2}\sum_{x\in\{0,1\}^n}
+(-1)^{f(x)}|x\rangle
+\]
+
+\end{frame}
