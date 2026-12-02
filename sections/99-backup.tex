@@ -1,7 +1,7 @@
 % Owner: shared — Backup slides
 % (Edit only this file to avoid merge conflicts.)
 
-\newcommand{\orangebox}[1]{%
+\providecommand{\orangebox}[1]{
   \begin{tikzpicture}
   \node[
     fill=magic!10,
@@ -86,4 +86,46 @@ x_{i_1}\cdots x_{i_k}x_{i_1,...,x_{i_k}}}|x\rangle =
 (-1)^{f(x)}|x\rangle
 \]
 
+\end{frame}
+
+\begin{frame}{Backup: the Levin--Gu state in detail}
+  \begin{columns}[c]
+    \column{0.44\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.48]
+      \begin{scope}
+        \clip (-3.6,-2.3) rectangle (3.6,2.3);
+        \foreach \j in {-3,...,3} \draw[gray!45] (-6,{0.866*\j})--(6,{0.866*\j});
+        \foreach \i in {-8,...,8}{
+          \draw[gray!45] ($(\i,0)+(-3,-5.196)$)--($(\i,0)+(3,5.196)$);
+          \draw[gray!45] ($(\i,0)+(3,-5.196)$)--($(\i,0)+(-3,5.196)$);}
+        \foreach \j in {-3,...,3}{\foreach \i in {-7,...,7}{
+          \fill[white,draw=black,line width=0.5pt] ({\i+0.5*\j},{0.866*\j}) circle (3.2pt);}}
+        \foreach \p in {(-2,0),(-1,0),(-3,0),(-1.5,0.866),(-2.5,0.866),(-1.5,-0.866),(-2.5,-0.866)}
+          \fill[black] \p circle (3.4pt);
+        \draw[magic,very thick,rounded corners=5pt] ($(-2,0)+(0:1.55)$)--($(-2,0)+(60:1.55)$)--($(-2,0)+(120:1.55)$)--($(-2,0)+(180:1.55)$)--($(-2,0)+(240:1.55)$)--($(-2,0)+(300:1.55)$)--cycle;
+        \fill[black] (1.5,0.866) circle (3.4pt);
+        \draw[magic,very thick] (1.5,0.866) circle (0.55);
+      \end{scope}
+      \node[font=\scriptsize,anchor=north] at (0,-2.4) {$\circ=\ket0$, $\bullet=\ket1$, \textcolor{magic}{orange}: domain walls (2 loops $\Rightarrow$ sign $+$)};
+    \end{tikzpicture}
+    \vspace{0.2em}
+
+    \small
+    \textbf{Ground state} (triangular lattice):
+    \[\ket{\Psi_{\mathrm{LG}}}\propto\sum_x(-1)^{N_{\text{loops}}(x)}\ket{x}\]
+    \column{0.53\textwidth}
+    \footnotesize
+    \begin{itemize}
+      \item \textbf{Hamiltonian} (Levin \& Gu 2012):
+        \[H=-\sum_v B_v,\quad B_v=-X_v\!\!\prod_{\langle v\,a\,b\rangle}\! i^{(1-Z_aZ_b)/2}\]
+        flipping $v$ changes the domain walls; the phase tracks the loop number.
+      \item \textbf{Symmetry:} global spin flip $\prod_v X_v$ ($\mathbb Z_2$). Nontrivial element of $H^3(\mathbb Z_2,U(1))=\mathbb Z_2$.
+      \item \textbf{Circuit} (Eq.\ 41): $U_{CCZ}U_{CZ}U_Z\ket{+}^{\otimes n}$, i.e.\ $f_{\mathrm{LG}}=\sum_\triangle x_ux_vx_w+\sum_{\text{edges}}x_ux_v+\sum_v x_v$.
+      \item \textbf{Edge:} protected modes; gauging $\mathbb Z_2$ $\to$ double semion.
+      \item \textbf{Magic:} same cubic part as pure CCZ on the triangular lattice $\Rightarrow\Dmax=\Dmin<0.56\,n$ (hexagonal cells, $s=n/3$).
+      \item \textbf{Computation:} likely \emph{not} universal for Pauli MBQC.
+    \end{itemize}
+  \end{columns}
+  \note{Hexagonal cell: centres = one of the 3 sublattices of the triangular lattice; every triangle has exactly one. Ring = 6-cycle around the centre.}
 \end{frame}
