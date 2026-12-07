@@ -5,52 +5,60 @@
 \section{Conclusions}
 % =====================================================================
 
-\begin{frame}{The magic scale for $n$ qubits}
+\begin{frame}{Conclusion}
   \centering
-  \begin{tikzpicture}[x=1.2cm]
-    \draw[thick,-{Stealth}] (0,0) -- (10.6,0) node[right,font=\small]{$\Dmin/n$};
-    \foreach \x/\l in {0/0,5/0.5,10/1} {\draw (\x,0.1)--(\x,-0.1) node[below,font=\scriptsize]{\l};}
-    \foreach \x/\c/\t in {2.8/stab/{disjoint CCZ\\(conj.\ SPT)},4.6/good!70!black/{Union Jack SPT\\(upper bd.)},9.3/magic/{Haar-typical\\$n-2\log n$}}{
-      \fill[\c] (\x,0) circle (2.5pt); \draw[\c] (\x,0)--(\x,0.5);
-      \node[\c,font=\scriptsize,align=center,anchor=south] at (\x,0.5) {\t};}
-    \foreach \x/\c/\t in {3.4/stab/{product\\golden state},5.6/good!70!black/{triangular SPT\\(upper bd.)},10/magic/{max\\$\approx n$}}{
-      \fill[\c] (\x,0) circle (2.5pt); \draw[\c] (\x,0)--(\x,-0.6);
-      \node[\c,font=\scriptsize,align=center,anchor=north] at (\x,-0.6) {\t};}
-    \fill[good!20] (2.5,1.9) rectangle (6.6,2.25);
-    \node[font=\scriptsize,good!60!black] at (4.55,2.07) {physical / useful states};
-    \fill[magic!20] (8.6,1.9) rectangle (10.2,2.25);
-    \node[font=\scriptsize,magic] at (9.4,2.07) {generic states};
+  \begin{tikzpicture}[x=1cm,y=1cm,
+      rbox/.style={rounded corners=4pt,text width=3.95cm,align=center,inner sep=2.5pt,font=\footnotesize},
+      rs/.style={rbox,draw=stab,fill=stab!8},rm/.style={rbox,draw=magic,fill=magic!8},rg/.style={rbox,draw=good,fill=good!8},
+      con/.style={thick,gray!70}]
+    % ---------- magic axis ----------
+    \shade[left color=stab!45,right color=magic!45] (0,-0.07) rectangle (12,0.07);
+    \draw[thick,-{Stealth}] (0,0)--(12.5,0) node[right]{$\Dmin/n$};
+    \foreach \x/\l in {0/0,6/0.5,12/1} {\draw (\x,0.18)--(\x,-0.18); \node[font=\footnotesize,anchor=north] at (\x,-0.2) {\l};}
+    % ---------- maximum & typical ----------
+    \node[rs,anchor=south,text width=6.3cm,minimum height=1.72cm] (mt) at (9.2,0.45) {};
+    \node[font=\footnotesize\bfseries,anchor=north] at ($(mt.north)+(0,-0.03)$) {maximum \& typical};
+    \draw[stab!50,dashed] ($(mt.north)+(-0.5,-0.45)$) -- ($(mt.south)+(-0.5,0.1)$);
+    \node[font=\footnotesize,align=center,anchor=south] (mxt) at ($(mt.south)+(-1.8,0.1)$) {{\itshape\color{stab!80!black} every state:}\\ $\Dmax\le n$\\ $\LR\le n+2^{-n-1}$};
+    \node[font=\footnotesize,align=center,anchor=south] (tyt) at ($(mt.south)+(1.4,0.1)$) {{\itshape\color{magic} random state:}\\ $\Dmin\ge n-2\log n-0.63$\\[-1pt] {\scriptsize(prob.\ $\ge1-e^{-n^2}$)}};
+    \draw[con,magic!70] (mt.south) ++(1.4,0) -- (11.35,0.16); \fill[magic] (11.35,0) circle (2.4pt);
+    \draw[con,stab!80!black] (mt.south east) ++(-0.22,0) -- (12,0.16); \fill[stab!80!black] (12,0) circle (2.6pt);
+    % ---------- computation ----------
+    \fill[magic!70] (11.2,-0.14) rectangle (12,0.14);
+    \draw[thick] (11.2,0)--(12,0);
+    \fill[magic] (11.35,0) circle (2.4pt); \fill[stab!80!black] (12,0) circle (2.6pt);
+    \node[rm,anchor=north] (cp) at (8.7,-0.8) {{\bfseries computation (Thm 5)}\\[1pt]
+       $\Dmin\ge n-O(\log n)$\\ $\Rightarrow$ no advantage over $\mathsf{BPP}$};
+    \draw[con] (cp.north) -- (11.6,-0.16);
+    
+    % ---------- hypergraph states ----------
+    \node[rg,anchor=south,text width=5.2cm,execute at begin node={\hyphenpenalty=10000}] (hy) at (2.95,0.45) {{\bfseries hypergraph states}\\[1pt]
+       stabilizer $\leftrightarrow$ quadratic $f$\\[1pt]
+       $\Dmin\le-2\log\!\big(1-2^{1-n}\chi(f)\big)$\\[1pt]
+       best known explicit $f$: \ $\lesssim0.5\,n$};
+    \draw[con] (hy.south east) ++(-0.4,0) -- (6,0.16); \fill[good!60!black] (6,0) circle (2.4pt);
+    
+    % ---------- SPT + best product state ----------
+    \fill[good!70] (1.2,-0.14) rectangle (5.52,0.14);
+    \draw[thick] (1.2,0)--(5.52,0);
+    \fill[stab] (4.1,0) circle (2.4pt);
+    \node[font=\scriptsize,stab!80!black,anchor=north] at (4.1,-0.17) {best product state};
+    \node[rg,anchor=north] (spt) at (2.1,-0.8) {{\bfseries SPT phase (Miller--Miyake)}\\[1pt]
+       $0.10\,n\ \lesssim\ \Dmin\ \le\ 0.46\,n$};
+    \draw[con] (spt.north) -- (3.2,-0.16);
+    \pause
+    % ---------- wizard: thank you ----------
+    \begin{scope}[shift={(-0.4,-3.75)},scale=0.95] \wizard \end{scope}
+    \foreach \x in {1.2,2.0,2.8} \fill[orange,opacity=0.2] (\x,-2.98) circle (0.07);
+    \begin{scope}[shift={(3.7,-2.98)},scale=0.9] \fireball \end{scope}
+    \node[font=\LARGE\bfseries,anchor=west] at (4.1,-2.98) {Thank you! \ Questions?};
+    \node[star,star points=13,star point ratio=1.9,minimum size=1.9cm,fill=yellow!70!orange,draw=red!70!orange,thick] at (12.45,-2.98) {};
+    \node[star,star points=11,star point ratio=1.7,minimum size=1.2cm,fill=orange!60!yellow] at (12.45,-2.98) {};
+    \begin{scope}[shift={(12.45,-2.98)},scale=0.4,rotate=17]
+      \draw[stab,thick,fill=stab!25] (0:1)--(60:1)--(120:1)--(180:1)--(240:1)--(300:1)--cycle;
+      \node[font=\tiny\bfseries,stab!70!black,rotate=-17] at (0,0) {STAB};
+    \end{scope}
+    \node[font=\scriptsize,gray,align=center] at (6.2,-3.95) {\textit{Fine print:} questions with $\Dmin\ge n-O(\log n)$ will be answered by random guessing ---\\ provably as good as anything we could do (Theorem 5).};
   \end{tikzpicture}
-  \vspace{0.4em}
-
-  \small Interesting physics and computation live in the \emph{middle}; generic states sit at the top, where they are useless.
+  \note{Box sentences: (hypergraph) stabilizer states correspond to quadratic Boolean functions, so the magic of a hypergraph state is bounded by how far its function is from the nearest quadratic one; even the most non-quadratic explicit function known is only certified up to about 0.5 n -- explicit near-maximal magic states are an open problem. (maximum) no n-qubit state has more than about n units of magic. (typical) a random state has almost that much: the probability that it has less is below e^{-n^2}, i.e. essentially never. (computation) a state with nearly maximal magic gives Pauli MBQC no advantage over classical randomised computing. (SPT) the useful Miller--Miyake state has magic that grows with n but stays well below the maximum.}
 \end{frame}
-
-\begin{frame}{Conclusions}
-  \small
-  \begin{columns}[T]
-    \column{0.5\textwidth}
-    \begin{block}{Key insights}
-      \begin{itemize}
-        \item Magic = distance from the stabilizer polytope; all good measures lie between $\Dmin$ and $\LR$.
-        \item ``One unit of magic per qubit'': max and typical $\approx n$.
-        \item Hypergraph states: magic = how far a Boolean function is from quadratic.
-        \item Too much magic is useless: power needs structure.
-        \item SPT phases: extensive but medium magic.
-      \end{itemize}
-    \end{block}
-    \column{0.47\textwidth}
-    \begin{alertblock}{Challenges \& outlook}
-      \begin{itemize}
-        \item Computing magic: $2^{\Theta(n^2)}$ vertices --- need easier bounds.
-        \item Explicit nearly-maximal magic states?
-        \item Do random circuits ($O(n)$-designs) reach maximal magic?
-        \item Magic vs.\ entanglement: does one force the other?
-        \item Magic as a diagnostic of phases: MBQC universality, sign problem, topological order.
-      \end{itemize}
-    \end{alertblock}
-  \end{columns}
-\end{frame}
-
-% Thank-you slide: the wizard blows up the stabilizer polytope (see final-slide.tex)
-\input{final-slide}

@@ -4,8 +4,9 @@
 % Uses from the main preamble: \Dmin, \Dmax, \intuition, \ket (braket),
 % colours stab / magic / good, TikZ libraries calc + arrows.meta.
 % Figures 1--3 of Liu & Winter are redrawn here in TikZ.
-% Rough timing: ~6 min for this chapter (7 slides). Only the Union Jack lattice is
-% used as the worked example; Levin--Gu appears as motivation on slide 1.
+% Rough timing: ~5 min for this chapter (4 slides): why this model, the lattice story,
+% how to count the magic (upper bound), removing vertices (lower bound).
+% Only the Union Jack lattice is used; Levin--Gu is in the backup.
 
 % ---------- local styles (prefixed spt, defined only here) ----------
 \providecommand{\STAB}{\mathrm{STAB}}
@@ -50,115 +51,54 @@
     \foreach \k in {-8,...,8}{\draw[gray!55] (\k-1,-1)--(\k+#1+1,#1+1); \draw[gray!55] (\k+#1+1,-1)--(\k-1,#1+1);}
   \end{scope}}
 
-\begin{frame}{Why look at symmetry-protected topological (SPT) phases?}
-  \begin{columns}[c]
-    \column{0.52\textwidth}
-    \small
-    \textbf{SPT phase:} gapped, short-range entangled. Trivial \emph{unless} a symmetry $G$ must be kept --- then there is no path to a product state without a phase transition.
-    \vspace{0.4em}
-
-    \textbf{Why SPT states as a test case for magic:}
-    \begin{enumerate}
-      \item \textbf{Magic is forced:} many 2D SPT phases \emph{must} contain magic, and it is robust in the whole phase.
-      \item \textbf{Computable:} their fixed-point states are hypergraph states $\Rightarrow$  Boolean tools.
-      \item \textbf{Useful:} they are MBQC resources $\Rightarrow$ a test of the ``Goldilocks'' picture (Theorem 5).
-    \end{enumerate}
-    \column{0.45\textwidth}
-    \centering
-    \begin{tikzpicture}[x=1cm,y=1cm]
-      \fill[good!12,rounded corners=8pt] (-0.2,-0.2) rectangle (2.2,2.2);
-      \fill[magic!12,rounded corners=8pt] (2.8,-0.2) rectangle (5.2,2.2);
-      \node[font=\small\bfseries] at (1,0.15) {trivial};
-      \node[font=\small\bfseries] at (4,0.15) {SPT};
-      \node[circle,fill=good,inner sep=2.5pt,label={[font=\scriptsize]below:$\ket{+}^{\otimes n}$}] at (1,1.0) {};
-      \node[circle,fill=magic,inner sep=2.5pt,label={[font=\scriptsize]below:$\ket{\Psi_{\mathrm{SPT}}}$}] at (4,1.0) {};
-      \draw[very thick,red!70!black] (2.5,-0.3)--(2.5,2.3);
-      \node[font=\small\bfseries,red!70!black,align=center] at (2.5,-0.75) {phase transition\\(gap closes)};
-      \draw[-{Stealth},thick,gray,dashed] (4,1.05) to[out=120,in=60] (1,1.05);
-    \end{tikzpicture}
-  \end{columns}
-  \vspace{0.6em}
-  \note{Ellison, Kato, Liu, Hsieh, Quantum 5, 612 (2021): magic is necessary and robust in many 2D SPT phases.}
-\end{frame}
 
 % ---------------------------------------------------------------------
-\begin{frame}{The Miller--Miyake model: a twisted paramagnet}
+\begin{frame}{Why the Miller--Miyake model?}
   \begin{columns}[c]
-    \column{0.4\textwidth}
-    \centering
-    \begin{tikzpicture}[scale=0.99]
-      \sptUJgrid{4}
-      \draw[sptred,line width=1.6pt] (1,2)--(1.5,2.5)--(2,3)--(2.5,2.5)--(3,2)--(2.5,1.5)--(2,1)--(1.5,1.5)--cycle;
-      \foreach \x in {0,...,4}{\foreach \y in {0,...,4}{
-        \pgfmathtruncatemacro\sptparity{mod(\x+\y,2)}
-        \ifnum\sptparity=0 \node[sptv,fill=stab] at (\x,\y) {};\else \node[sptv,fill=good] at (\x,\y) {};\fi}}
-      \foreach \x in {0,...,3}{\foreach \y in {0,...,3}{\node[sptv,fill=magic] at (\x+0.5,\y+0.5) {};}}
-      \node[sptv,fill=stab,minimum size=3mm,line width=1.4pt] at (2,2) {};
-      \node[font=\scriptsize,anchor=west] at (2.05,2.2) {$v$};
-    \end{tikzpicture}
-
-    \small Union Jack = square lattice + diagonals\\ 
-    One spin-$\tfrac12$ per vertex.\\
-    \column{0.57\textwidth}
-    \small
-    \textbf{Start from a paramagnet:} $H_0=-\sum_vX_v$, ground state $\ket{+}^{\otimes n}$ --- spins along a transverse field, no correlations.
-    \vspace{0.9em}
-
-    \textbf{Twist it} with $U=\prod_\triangle CCZ_\triangle$:
-    \[H=UH_0U^\dagger=-\sum_v X_v\,(-1)^{\#\{\text{\textcolor{sptred}{ring} edges with both spins }\downarrow\}}\]
-    Ground state: $\ket{\Psi_{\mathrm{MM}}}=U\ket{+}^{\otimes n}$ --- gapped, unique.
-    \vspace{0.9em}
-
-    \textbf{Why ``both spins down''?} \ $CCZ_{vab}$ gives a $-1$ only if $v,a,b$ are \emph{all} $\downarrow$. Flipping $v$ changes this sign \emph{only if} $a=b=\downarrow$. Each triangle around $v$ contributes its \textcolor{sptred}{opposite edge}.
-  \end{columns}
-  \note{CCZ_{vab} X_v CCZ_{vab} = X_v CZ_{ab}, and CZ_{ab} = (-1)^{x_a x_b} is -1 only for both spins down (|1>). The ring of v consists of the opposite edges of its 8 triangles. Without the twist: trivial paramagnet.}
-\end{frame}
-
-% ---------------------------------------------------------------------
-\begin{frame}{Symmetry and computational use}
-  \begin{columns}[c]
-    \column{0.42\textwidth}
-    \centering
-    \vspace{-0.8em}
-    \begin{tikzpicture}[scale=2.5]
-      % two squares sharing the horizontal edge b--c
-      \fill[magic!20] (0,1)--(1,1)--(0.5,1.5)--cycle;
-      \fill[magic!20] (0,1)--(1,1)--(0.5,0.5)--cycle;
-      \draw[gray!60] (0,0) rectangle (1,1) (0,1) rectangle (1,2);
-      \draw[gray!60] (0,0)--(1,1) (1,0)--(0,1) (0,1)--(1,2) (1,1)--(0,2);
-      \draw[sptred,line width=2pt] (0,1)--(1,1);
-      \node[sptv,fill=stab] at (0,1) {}; \node[font=\scriptsize,anchor=east] at (-0.05,1) {$b$};
-      \node[sptv,fill=good] at (1,1) {}; \node[font=\scriptsize,anchor=west] at (1.05,1) {$c$};
-      \node[sptv,fill=magic,line width=1.2pt] at (0.5,1.5) {}; \node[font=\scriptsize,anchor=south] at (0.5,1.55) {$a$ (flip)};
-      \node[sptv,fill=magic,line width=1.2pt] at (0.5,0.5) {}; \node[font=\scriptsize,anchor=north] at (0.5,0.45) {$a'$ (flip)};
-      \foreach \p in {(1,0),(1,2)} \node[sptv,fill=stab] at \p {};
-      \foreach \p in {(0,0),(0,2)} \node[sptv,fill=good] at \p {};
-    \end{tikzpicture}
-
-    \vspace{0.5em}
-
-    \small flipping $a$: \ $CCZ_{abc}\to CCZ_{abc}\,\textcolor{sptred}{CZ_{bc}}$\\
-    flipping $a'$: \ $CCZ_{a'bc}\to CCZ_{a'bc}\,\textcolor{sptred}{CZ_{bc}}$\\
-    $\Rightarrow\ \textcolor{sptred}{CZ_{bc}^2}=1$: the state is unchanged.
-    \column{0.55\textwidth}
-    \small
-    \textbf{Symmetry $\mathbb Z_2^3$:} flip all spins of \emph{one colour}.
+    \column{0.5\textwidth}
     \begin{itemize}
-      \item Each triangle contains exactly \emph{one} flipped spin $\Rightarrow$ each CCZ picks up one CZ on its other edge.
-      \item Every edge lies in \emph{two} triangles $\Rightarrow$ the extra CZs come in pairs and cancel.
-      \item Works for each of the 3 colours separately.
+      \item Generic states: magic $\approx n$, but \alert{useless}.
+      
+      \item What about useful states from real many-body physics?
     \end{itemize}
-    \vspace{0.3em}
-    \textbf{Nontrivial SPT:} no symmetric short circuit connects $\ket{\Psi_{\mathrm{MM}}}$ to $\ket{+}^{\otimes n}$.
-    \vspace{0.3em}
-
-    \textbf{Use:} universal MBQC with \alert{only Pauli measurements} --- the non-Clifford part is already in the state, and this holds throughout the phase.
+    \vspace{0.4em}
+    \pause
+    \textbf{Miller--Miyake state:}
+    \begin{enumerate}
+      \item ground state of a 2D spin model (\textbf{SPT phase})
+      \pause
+      \item \textbf{universal} for computation with only Pauli measurements
+      \pause
+      \item a \textbf{hypergraph state} $\Rightarrow$ Boolean tools
+    \end{enumerate}
+    \column{0.47\textwidth}
+    \centering
+    
+    \begin{tikzpicture}[x=0.6cm]
+      \shade[left color=stab!40,right color=magic!40] (0,0) rectangle (10,0.55);
+      \fill[good!55] (3.3,0) rectangle (6.7,0.55);
+      \draw[thick] (0,0) rectangle (10,0.55);
+      \node[below] at (0,0) {$0$}; \node[below] at (10,0) {$n$};
+      \node[font=\small,align=center] at (1.6,-0.9) {too little\\magic};
+      \node[font=\small,align=center,good!60!black] at (5,-0.9) {useful};
+      \node[font=\small,align=center] at (8.4,-0.9) {too much\\magic};
+      \node[font=\small,anchor=south west] at (0,0.6) {$\Dmin$};
+      \draw[magic,very thick,-{Stealth}] (5,1.9)--(5,0.65);
+      \node[draw=magic,fill=magic!10,rounded corners,anchor=south,font=\bfseries] at (5,1.9) {Miller--Miyake: ?};
+    \end{tikzpicture}
   \end{columns}
-  \note{In Boolean form: flipping x_a means x_a -> 1+x_a, so x_a x_b x_c -> x_a x_b x_c + x_b x_c. Miller and Miyake, npj QI 2, 16036 (2016); phase-wide universality PRL 120, 170503 (2018).}
+  \vspace{0.3em}
+  \centering
+  \pause
+  \begin{tikzpicture}
+    \node[draw=magic,fill=magic!10,rounded corners=6pt,line width=1.2pt,inner sep=6pt,font=\large]
+      {How much magic does a useful many-body state carry?};
+  \end{tikzpicture}
+  \note{SPT = symmetry-protected topological: gapped, short-range entangled, trivial unless a symmetry (here Z2^3) must be kept. Many 2D SPT phases must contain magic (Ellison et al. 2021). Universality: Miller and Miyake, npj QI 2016; holds throughout the phase (PRL 2018).}
 \end{frame}
 
 % ---------------------------------------------------------------------
-\begin{frame}{Where the cubic terms come from}
+\begin{frame}{The Miller--Miyake state on the Union Jack lattice}
   \begin{columns}[c]
     \column{0.42\textwidth}
     \centering
@@ -171,39 +111,30 @@
       \foreach \p in {(1,1),(2,1),(1,2),(1.5,1.5),(1.5,0.5),(0.5,2.5),(3,3)} \fill[black] \p circle (3.5pt);
     \end{tikzpicture}
 
-    \small $\circ=\ \uparrow\,(x=0)$, \ $\bullet=\ \downarrow\,(x=1)$\\
-    \textcolor{magic}{shaded}: triangles with all three spins $\downarrow$ \ (here 3 $\Rightarrow$ sign $-1$)
+    $\circ=\ \uparrow$ \quad $\bullet=\ \downarrow$ \quad \textcolor{magic}{\rule{0.8em}{0.8em}} all-$\downarrow$ triangle
     \column{0.55\textwidth}
-    \small
-    \[\ket{\Psi_{\mathrm{MM}}}=\prod_\triangle CCZ_\triangle\ket{+}^{\otimes n}=2^{-n/2}\sum_x(-1)^{f(x)}\ket{x}\]
-    \[f(x)=\sum_{\triangle}x_ux_vx_w=\#\{\text{all-}\!\downarrow\text{ triangles}\}\bmod 2\]
-    \vspace{-0.4em}
-    \begin{itemize}
-      \item Each triangle = one CCZ = one \alert{cubic term}.
-      \item Gates $Z$, $CZ$ would only add linear / quadratic terms: Clifford, \emph{no magic}.
-      \item Magic only depends on $f$ modulo quadratics $\Rightarrow$ bound the \textbf{nonquadraticity} \ $\chi(f)=\min_{\deg g\le2}\wt(f+g)$.
-      \item Clifford magic state $\Rightarrow\ \Dmax=\Dmin$.
-    \end{itemize}
+    \begin{enumerate}
+      \item \textbf{Lattice:} square lattice + both diagonals, one spin per vertex.
+      
+      \item \textbf{Start:} all spins in $\ket+$ --- a paramagnet, no magic.
+      \pause
+      \item \textbf{Apply CCZ on every triangle:} sign $-1$ if all three spins are $\downarrow$.
+      
+      \item \textbf{Result:} a hypergraph state
+        \[\ket{\Psi_{\mathrm{MM}}}=2^{-n/2}\sum_x(-1)^{f(x)}\ket{x}\]
+        \[f(x)=\sum_{\triangle}x_ux_vx_w=\#\,\text{all-}\!\downarrow\text{ triangles}\]
+    \end{enumerate}
+    \alert{cubic} $f$ $\Rightarrow$ magic
   \end{columns}
+  \note{Hamiltonian: twisted paramagnet H = U(-sum X_v)U^dagger with U = product of all CCZ; each term is X_v times CZ on the ring of edges opposite to v. Symmetry Z2^3: flip all spins of one of the 3 sublattices (square centres, two checkerboard classes of corners). CZ/Z terms would only add quadratic/linear terms: no magic. Clifford magic state => Dmax = Dmin.}
 \end{frame}
 
 % ---------------------------------------------------------------------
-\begin{frame}{Cutting the state into stabilizer pieces}
+\begin{frame}{How do we count the magic? (upper bound)}
   \begin{columns}[c]
-    \column{0.3\textwidth}
+    \column{0.38\textwidth}
     \centering
-    \begin{tikzpicture}[scale=1.4]
-      \fill[sptcell] (1,0)--(0,1)--(-1,0)--(0,-1)--cycle;
-      \foreach \a/\b in {{(1,0)}/{(0.5,0.5)},{(0.5,0.5)}/{(0,1)},{(0,1)}/{(-0.5,0.5)},{(-0.5,0.5)}/{(-1,0)},{(-1,0)}/{(-0.5,-0.5)},{(-0.5,-0.5)}/{(0,-1)},{(0,-1)}/{(0.5,-0.5)},{(0.5,-0.5)}/{(1,0)}}
-        {\draw[gray] (0,0)--\a; \draw[magic,line width=1.6pt] \a--\b;}
-      \node[sptr,minimum size=3mm] at (0,0) {};
-      \foreach \p/\lab/\an in {{(1,0)}/y_1/west,{(0.5,0.5)}/y_2/south west,{(0,1)}/y_3/south,{(-0.5,0.5)}/y_4/south east,{(-1,0)}/y_5/east,{(-0.5,-0.5)}/y_6/north east,{(0,-1)}/y_7/north,{(0.5,-0.5)}/y_8/north west}
-        {\node[spty] at \p {}; \node[font=\scriptsize,anchor=\an] at \p {$\lab$};}
-      \node[font=\scriptsize,anchor=north] at (0,-1.25) {one cell: 8 triangles, all contain $x_c$};
-    \end{tikzpicture}
-    \column{0.3\textwidth}
-    \centering
-    \begin{tikzpicture}[scale=0.7]
+    \begin{tikzpicture}[scale=0.85]
       \begin{scope}
         \clip (-0.3,-0.3) rectangle (4.3,4.3);
         \foreach \x in {0,...,4}{\foreach \y in {0,...,4}{
@@ -221,53 +152,31 @@
       \foreach \x in {0,...,3}{\foreach \y in {0,...,3}{\node[sptv] at (\x+0.5,\y+0.5) {};}}
     \end{tikzpicture}
 
-    \column{0.38\textwidth}
-    \small
-    \textbf{1.} Every triangle has \alert{exactly one} red centre, so
-    \[f=\sum_{\text{centres}}x_c\,\underbrace{(y_1y_2+\dots+y_8y_1)}_{\text{ring }q_c}\]
-    \textbf{2.} Fix all red spins to $r$: each CCZ becomes CZ or nothing $\Rightarrow$ a \emph{stabilizer} state:
-    \[\ket{\Psi}=\sum_r\ket{r}_{\text{red}}\otimes\ket{\phi_r},\quad\ket{\phi_r}\in\STAB\]
-    \textbf{$\Rightarrow$ all the magic is carried by the $n/4$ red spins.}
-  \end{columns}
-\end{frame}
-
-% ---------------------------------------------------------------------
-\begin{frame}{Upper bound on the magic}
-  \begin{columns}[c]
-    \column{0.47\textwidth}
+    \small (adapted from Fig.\ 3) each shaded cell: one \textcolor{sptred}{\textbf{red}} spin, 8 triangles
+    \column{0.6\textwidth}
+    \begin{enumerate}
+      \item \textbf{Mark red spins} so that every triangle has exactly one red vertex: \ $s=n/4$ red spins.
+      \pause
+      \item \textbf{Fix the red spins:} every CCZ loses a leg $\to$ CZ or nothing $\Rightarrow$ the rest is a \emph{stabilizer} state:
+        \[\ket{\Psi}=\sum_{r}\ket{r}_{\text{red}}\otimes\ket{\phi_r},\qquad\ket{\phi_r}\in\STAB\]
+        \alert{$\Rightarrow$ all magic sits on the $n/4$ red spins.}
+      \pause
+      \item \textbf{Count:} the best single quadratic $g$ that fits all $2^{n/4}$ branches (nonquadraticity) gives
+    \end{enumerate}
     \centering
-    \begin{tikzpicture}[x=1cm,y=1cm]
-      \node[draw=sptred,fill=sptred!10,rounded corners,font=\small,align=center] (c) at (0,0) {red spins $=r$};
-      \foreach \k/\lab in {-2.2/{r=0\cdots0},0/{r=0\cdots1},2.2/{r=1\cdots1}}{
-        \draw[-{Stealth},thick,gray] (c.south) -- (\k,-1.2);
-        \node[draw=stab,fill=stab!10,rounded corners,font=\scriptsize,align=center] at (\k,-1.65) {stabilizer\\branch $\phi_r$};
-        \node[font=\tiny,gray,fill=white,inner sep=1pt] at (\k*0.55,-0.75) {$\lab$};}
-      \node[font=\small] at (1.1,-1.65) {$\cdots$};
-      \node[font=\small,align=center] at (0,-2.85) {$2^{n/4}$ branches: how well can \emph{one}\\ quadratic function fit all of them?};
+    \begin{tikzpicture}
+      \node[draw=good,fill=good!10,rounded corners,inner sep=6pt,font=\large] {$\Dmin\ \le\ \tfrac n4\big[2-2\log\tfrac{17}{16}\big]\ \approx\ \alert{0.46\,n}$};
     \end{tikzpicture}
-    \column{0.5\textwidth}
-    \small
-    \begin{itemize}
-      \item In branch $r$, $f$ is the quadratic $\sum_c r_c\,q_c$.
-      \item A single quadratic $g$ can agree with it on a fraction $\tfrac12(1+2^{-h})$ of inputs, where $2h$ is the rank of that quadratic.
-      \item Adding up all branches bounds the nonquadraticity $\chi(f)$, and so the magic:
-    \end{itemize}
-    \[\Dmin\ \le\ \underbrace{\tfrac n4}_{\text{red spins}}\cdot\underbrace{\big[2-2\log(1+2^{-h})\big]}_{\text{per red spin}}\]
   \end{columns}
-  \vspace{0.6em}
-  \centering
-  \begin{tikzpicture}
-    \node[draw=good,fill=good!10,rounded corners,font=\small,inner sep=6pt] {Union Jack ($h=4$): \quad $\Dmax=\Dmin\ \le\ \tfrac n4\big[2-2\log\tfrac{17}{16}\big]\ \approx\ \alert{0.46\,n}$};
-  \end{tikzpicture}
-  \note{Paper uses h=4 for the 8-cycle ring. Fewer centres = better bound, which is why the large cell is chosen.}
+  \note{Red spins = one checkerboard class of square corners. Cell: red corner + 4 neighbouring corners (shared by 4 cells) + 4 square centres (shared by 2 cells): n = m + m + 2m = 4m. f = sum over red c of x_c * q_c with q_c = ring of 8 edges opposite c. In branch r the function is quadratic; a quadratic of rank 2h agrees with the best quadratic g on a fraction (1+2^-h)/2; paper uses h=4. See notes for the simpler bound D <= n/4.}
 \end{frame}
 
 % ---------------------------------------------------------------------
-\begin{frame}{Lower bound: the magic is still extensive}
+\begin{frame}{Removing vertices: the magic is extensive (lower bound)}
   \begin{columns}[c]
-    \column{0.42\textwidth}
+    \column{0.4\textwidth}
     \centering
-    \begin{tikzpicture}[scale=0.72]
+    \begin{tikzpicture}[scale=0.62]
       \foreach \i/\j in {0/0,0/2,0/4,2/0,2/2,2/4,4/0,4/2,4/4} \fill[sptblue] (\i,\j) rectangle (\i+1,\j+1);
       \begin{scope}
         \clip (-0.22,-0.22) rectangle (5.22,5.22);
@@ -276,42 +185,27 @@
           \draw[sptedge] (\i,\j)--(\i+1,\j+1); \draw[sptedge] (\i+1,\j)--(\i,\j+1);}}
       \end{scope}
       \foreach \x/\y in {0.5/1.5,0.5/3.5,1.5/0.5,1.5/1.5,1.5/2.5,1.5/3.5,1.5/4.5,2.5/1.5,2.5/3.5,3.5/0.5,3.5/1.5,3.5/2.5,3.5/3.5,3.5/4.5,4.5/1.5,4.5/3.5}
-        \fill[sptred] (\x,\y) circle (3.2pt);
+        \fill[sptred] (\x,\y) circle (3.4pt);
     \end{tikzpicture}
 
-    \scriptsize (adapted from Fig.\ 2) measure the \textcolor{sptred}{\textbf{red}} vertices $\Rightarrow$ decoupled CCZ blocks (\textcolor{stab}{\textbf{blue}})
-    \column{0.55\textwidth}
+    \small (adapted from Fig.\ 2) \textcolor{sptred}{\textbf{red}}: removed, \ \textcolor{stab}{\textbf{blue}}: what is left
+    \column{0.58\textwidth}
     \small
-    \begin{itemize}
-      \item $Z$-measuring vertex $v$ fixes $x_v=b$: every CCZ through $v$ becomes CZ or $I$ --- Clifford.
-      \item After measuring the red vertices, only the blue squares remain, and they share no vertex.
-      \item Each blue block: centre $c$ + 4 corners,
-        \[f_{\square}=c\,(x_1x_2+x_2x_3+x_3x_4+x_4x_1)=c\,(x_1\!+\!x_3)(x_2\!+\!x_4)\]
-        $\Rightarrow$ CNOTs turn it into \emph{one} $CCZ\ket{+++}$: magic $\log\tfrac{16}9\approx0.83$.
-      \item Pauli measurements cannot create magic $\Rightarrow$ magic $\ge c\cdot n$.
-    \end{itemize}
+    \begin{enumerate}
+      \item \textbf{Remove a vertex} = measure its spin in $Z$ (pin it $\uparrow$ or $\downarrow$): every CCZ through it becomes CZ or nothing.
+      \item \textbf{Measurements cannot create magic:} \ magic after $\le$ magic before.
+      \pause
+      \item \textbf{Remove the red vertices:} disjoint blue squares remain, each $=$ one $CCZ\ket{+++}$ \ ($\log\tfrac{16}{9}\approx0.83$).
+      \item \textbf{Count:} $n/8$ squares $\Rightarrow$ \ $\Dmin\ \ge\ \tfrac n8\cdot0.83\approx0.10\,n$.
+    \end{enumerate}
+    \vspace{0.3em}
+    \pause
+    \textbf{Physics:} cutting a resource with $Z$-measurements is how MBQC works --- the magic you can still dig out is spread through the bulk.
   \end{columns}
-\end{frame}
-
-% ---------------------------------------------------------------------
-\begin{frame}{What this tells us about SPT phases}
+  \vspace{0.2em}
   \centering
-  \begin{tikzpicture}[x=1.2cm]
-    \draw[thick,-{Stealth}] (0,0) -- (10.6,0) node[right,font=\small]{$\Dmin/n$};
-    \foreach \x/\l in {0/0,5/0.5,10/1} {\draw (\x,0.1)--(\x,-0.1) node[below,font=\scriptsize]{\l};}
-    \fill[good!25] (0.15,-0.08) rectangle (4.6,0.08);
-    \node[good!60!black,font=\small,align=center,anchor=south] at (2.4,0.25) {Miller--Miyake: extensive, but $<0.46$};
-    \fill[stab] (2.8,0) circle (2.5pt);
-    \node[stab,font=\scriptsize,align=center,anchor=north] at (2.5,-0.15) {$0.28$\\disjoint CCZ};
-    \fill[stab] (3.4,0) circle (2.5pt); \draw[stab] (3.4,0)--(3.9,-0.9);
-    \node[stab,font=\scriptsize,align=center,anchor=north west] at (3.75,-0.85) {$0.34$ product state};
-    \fill[magic] (9.3,0) circle (2.5pt);
-    \node[magic,font=\scriptsize,align=center,anchor=north] at (9.3,-0.15) {$\approx1$\\Haar-typical};
+  \begin{tikzpicture}
+    \node[draw=good,fill=good!10,rounded corners,inner sep=6pt,font=\large] {$0.10\,n\ \lesssim\ \Dmin(\Psi_{\mathrm{MM}})\ \le\ 0.46\,n$: \ extensive, but weak};
   \end{tikzpicture}
-  \vspace{1.2em}
-  \begin{itemize}
-    \item SPT magic is \alert{extensive but weak} --- likely no more than an unentangled product state.
-    \item Yet the Miller--Miyake state is \alert{universal} for Pauli MBQC: consistent with Theorem 5.
-    \item Computational power comes from the \emph{structure} of the magic, not its amount.
-  \end{itemize}
+  \note{Blue block: centre c plus 4 corners, f = c(x1x2+x2x3+x3x4+x4x1) = c(x1+x3)(x2+x4); the change of variables y1=x1+x3, y2=x2+x4 is a CNOT circuit (Clifford), so the block equals one CCZ|+++> plus two |+>. Counting: n = 2 x (number of squares), one blue square per 4 squares => n/8 blocks. Monotonicity: measuring and keeping the outcome is a free operation; every outcome leaves the same n/8 blocks up to Clifford corrections.}
 \end{frame}
