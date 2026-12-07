@@ -1,179 +1,174 @@
-% Owner: Philipp — Roadmap, motivation & background
+% Owner: Philipp — Introduction (motivation) + stabilizer formalism and magic
 % (Edit only this file to avoid merge conflicts.)
+%
+% Uses from the main preamble: colours stab / magic / good, \ket (braket),
+% \STAB, \Pgrp, \Cgrp, TikZ libraries calc + arrows.meta + decorations.pathreplacing.
+% Backup slides for this chapter (Gottesman--Knill example, Toffoli, octahedron)
+% are in sections/99b-backup-philipp.tex.
+% Rough timing: Motivation ~1.5 min (2 slides), Stabilizers & magic ~4 min (3 slides).
 
-\begin{frame}{Roadmap}
-  \centering
-  \begin{tikzpicture}[box/.style={draw=stab,fill=stab!10,rounded corners=4pt,text width=2.35cm,align=center,minimum height=1.25cm,font=\small},
-                      ar/.style={-{Stealth},thick,gray!70}]
-    \node[box] (a) at (0,0) {\textbf{What is magic?}\\Clifford, stabilizer polytope};
-    \node[box] (b) at (3.5,0) {\textbf{Measuring it}\\three distances to STAB};
-    \node[box] (c) at (7,0) {\textbf{How much?}\\max \& typical $\approx n$};
-    \node[box] (d) at (10.5,0) {\textbf{Explicit states}\\hypergraph $\leftrightarrow$ Boolean};
-    \node[box,draw=magic,fill=magic!10] (e) at (3.5,-2.1) {\textbf{Computation}\\too much magic is useless};
-    \node[box,draw=good,fill=good!10] (f) at (7,-2.1) {\textbf{Physics}\\magic of SPT phases};
-    \node[box,draw=gray,fill=gray!10] (g) at (10.5,-2.1) {\textbf{Outlook}};
-    \draw[ar] (a)--(b); \draw[ar] (b)--(c); \draw[ar] (c)--(d);
-    \draw[ar] (c.south) -- ++(0,-0.4) -| (e.north);
-    \draw[ar] (d.south) -- ++(0,-0.4) -| (f.north);
-    \draw[ar] (f)--(g);
-  \end{tikzpicture}
-  \vspace{0.6em}
-
-  \small Guiding question: \alert{does more ``non-classical fuel'' mean more computational power?}
-\end{frame}
+\providecommand{\STAB}{\mathrm{STAB}}
+\providecommand{\Pgrp}{\mathcal{P}_n}
+\providecommand{\Cgrp}{\mathcal{C}_n}
+\providecommand{\Dmin}{D_{\min}}
+\tikzset{
+  introgate/.style={draw,fill=white,minimum size=7mm,inner sep=1pt,font=\normalsize},
+  introwire/.style={thick,gray!70},
+  introflow/.style={draw,rounded corners=5pt,align=center,font=\normalsize,text width=4.6cm,minimum height=1.15cm,inner sep=4pt},
+  introtag/.style={draw,rounded corners=3pt,font=\normalsize,inner sep=4pt},
+  introlabel/.style={draw=stab,fill=stab!12,rounded corners=4pt,font=\bfseries,text width=3.1cm,align=center,minimum height=1.2cm},
+}
+\newcommand{\introchk}[1]{{\setlength{\fboxsep}{2.5pt}\fcolorbox{good}{good!12}{$#1$}}}
 
 % =====================================================================
-\section{Motivation \& background}
+\section{Motivation}
 % =====================================================================
 
 \begin{frame}{Where does quantum advantage come from?}
   \begin{columns}[c]
-    \column{0.5\textwidth}
-    \begin{itemize}
-      \item Natural guess: \alert{entanglement}.
-      \item But Clifford circuits make maximally entangled states and are still \emph{easy} to simulate classically.
-      \item Adding a single kind of extra gate ($T$) makes them universal.
-      \item So the resource is something else: \textbf{magic}.
-    \end{itemize}
-    \vspace{0.3em}
-    \intuition{entanglement is the \emph{plumbing}; magic is the \emph{fuel} that flows through it.}
-    \column{0.48\textwidth}
+    \column{0.45\textwidth}
     \centering
-    \begin{tikzpicture}[x=0.8cm,y=0.65cm]
-      % circle 1: clifford only
-      \foreach \y in {0,1,2} \draw[wire] (0,-\y)--(6,-\y);
-      \node[gate] at (1,0) {$H$};
-      \fill (2,0) circle (2pt); \draw[thick] (2,0)--(2,-1.2); \draw[thick] (2,-1) circle (5pt);
-      \node[gate] at (3,-1) {$S$};
-      \fill (4,-1) circle (2pt); \draw[thick] (4,-1)--(4,-2.2); \draw[thick] (4,-2) circle (5pt);
-      \node[gate] at (5,0) {$H$};
-      \node[good!70!black,font=\small\bfseries,anchor=west] at (6.2,-1) {easy};
-      \node[font=\scriptsize,anchor=north] at (3,-2.4) {Clifford only: GHZ-like entanglement, simulable};
-      % circle 2: plus T
-      \begin{scope}[yshift=-3.9cm]
-      \foreach \y in {0,1,2} \draw[wire] (0,-\y)--(6,-\y);
-      \node[gate] at (1,0) {$H$};
-      \fill (2,0) circle (2pt); \draw[thick] (2,0)--(2,-1.2); \draw[thick] (2,-1) circle (5pt);
-      \node[mgate] at (3,-1) {$T$};
-      \fill (4,-1) circle (2pt); \draw[thick] (4,-1)--(4,-2.2); \draw[thick] (4,-2) circle (5pt);
-      \node[gate] at (5,0) {$H$};
-      \node[magic,font=\small\bfseries,anchor=west] at (6.2,-1) {hard};
-      \node[font=\scriptsize,anchor=north] at (3,-2.4) {one $T$ gate type added: universal};
-      \end{scope}
-    \end{tikzpicture}
-  \end{columns}
-  \note{Why care in many-body physics: simulation cost (sign problems), power of MBQC resource states, ``quantum complexity'' of phases.}
-\end{frame}
+    % three separate pictures, so that \pause works between them
+    \tikz\node[introflow,draw=gray,fill=gray!8] {\textbf{Goal}\\find a quantum advantage};\\
 
-\begin{frame}{Clifford group: gates that map Paulis to Paulis}
-  \begin{columns}[c]
-    \column{0.5\textwidth}
-    \begin{itemize}
-      \item Pauli group $\Pgrp$: products of $I,X,Y,Z$.
-      \item Clifford group = normaliser of $\Pgrp$:
-        \[\Cgrp=\{U:\ UPU^\dagger\in\Pgrp\ \ \forall P\in\Pgrp\}\]
-        generated by $H$, $S$, CNOT.
-      \item Stabilizer states: $U\ket{0}^{\otimes n}$ with $U\in\Cgrp$\\(Bell, GHZ, cluster, toric code, \dots).
-    \end{itemize}
-    \intuition{a Clifford gate only \emph{relabels} Paulis. The state's description stays a short list of Pauli ``labels''.}
-    \column{0.47\textwidth}
-    \centering
-    \begin{tikzpicture}[p/.style={circle,draw=stab,fill=stab!15,minimum size=8mm,font=\small},
-                        ar/.style={-{Stealth},thick}]
-      \node[p] (X) at (0,0) {$X$};
-      \node[p] (Z) at (2.6,0) {$Z$};
-      \node[p] (Y) at (1.3,-1.9) {$Y$};
-      \draw[ar,good!70!black,bend left=25] (X) to node[above,font=\scriptsize]{$H$} (Z);
-      \draw[ar,good!70!black,bend left=25] (Z) to node[below,font=\scriptsize]{$H$} (X);
-      \draw[ar,good!70!black] (X) to node[left,font=\scriptsize]{$S$} (Y);
-      \node[font=\scriptsize,good!70!black] at (1.3,-2.6) {Clifford: Pauli $\mapsto$ Pauli};
-      \node[p,draw=magic,fill=magic!15] (X2) at (0,-3.6) {$X$};
-      \node[draw=magic,fill=magic!15,rounded corners,font=\small,minimum height=8mm] (S2) at (2.6,-3.6) {$\tfrac{X+Y}{\sqrt2}$};
-      \draw[ar,magic] (X2) to node[above,font=\scriptsize]{$T$} (S2);
-      \node[font=\scriptsize,magic] at (1.3,-4.3) {$T$: Pauli $\mapsto$ superposition of Paulis};
-    \end{tikzpicture}
-  \end{columns}
-\end{frame}
+    \tikz{\draw[-{Stealth},very thick,gray!70] (0,0)--(0,-0.5);
+          \node[introflow,draw=stab,fill=stab!10,anchor=north] at (0,-0.5) {\textbf{Natural guess}\\entanglement is the key};}\\
 
-\begin{frame}{Gottesman--Knill and magic-state injection}
-  \begin{columns}[T]
-    \column{0.5\textwidth}
-    \begin{block}{Gottesman--Knill}
-      Stabilizer inputs + Cliffords + Pauli measurements are efficiently classically simulable.
-    \end{block}
+    \tikz{\draw[-{Stealth},very thick,gray!70] (0,0)--(0,-0.5);
+          \node[introflow,draw=red!60!black,fill=red!6,anchor=north] at (0,-0.5) {\textbf{Problem}\\entangled $\neq$ hard to simulate};}
+    \column{0.52\textwidth}
     \centering
+    \pause
     \begin{tikzpicture}[x=1cm,y=1cm]
-      \node[font=\scriptsize,anchor=west] at (0,1.3) {memory for $n=50$ qubits:};
-      \fill[stab] (0,0.75) rectangle (0.15,1.0);
-      \node[font=\scriptsize,anchor=west] at (0.25,0.88) {tableau: $n\times 2n$ bits $\approx 5000$ bits};
-      \fill[magic] (0,0.1) rectangle (5.6,0.35);
-      \node[font=\scriptsize,anchor=west] at (0,-0.12) {state vector: $2^{n}$ amplitudes $\approx 10^{15}$ numbers};
-    \end{tikzpicture}
-    \column{0.47\textwidth}
-    \textbf{Magic as a consumable resource}
-    \vspace{0.3em}
-
-    \centering
-    \begin{tikzpicture}[x=0.9cm,y=0.8cm]
-      \draw[wire] (0,0)--(5,0); \draw[wire] (0,-1)--(2.9,-1);
-      \node[left,font=\small] at (0,0) {$\ket\psi$};
-      \node[left,font=\small,magic] at (0,-1) {$\ket{T}$};
-      \fill (1.2,0) circle (2pt); \draw[thick] (1.2,0)--(1.2,-1.2); \draw[thick] (1.2,-1) circle (5pt);
-      \node[gate,minimum width=7mm] at (3.2,-1) {$M_Z$};
-      \draw[thick,double] (3.2,-0.72)--(3.2,-0.28);
-      \node[gate] at (3.2,0) {$S$};
-      \node[right,font=\small] at (5,0) {$T\ket\psi$};
-      \draw[decorate,decoration={brace,mirror,amplitude=4pt}] (0.6,-1.55)--(4,-1.55)
-        node[midway,below=4pt,font=\scriptsize]{only Clifford operations};
-    \end{tikzpicture}
-    \vspace{0.3em}
-
-    \small Fault tolerance: Cliffords are cheap, magic states are expensive (distillation).
+      \draw[introwire] (0,0)--(3.6,0); \draw[introwire] (0,-1.1)--(3.6,-1.1);
+      \node[left] at (0,0) {$\ket0$}; \node[left] at (0,-1.1) {$\ket0$};
+      \node[introgate] at (1.1,0) {$H$};
+      \fill (2.3,0) circle (2.6pt); \draw[thick] (2.3,0)--(2.3,-1.32); \draw[thick] (2.3,-1.1) circle (6.5pt);
+      \draw[decorate,decoration={brace,amplitude=6pt}] (3.75,0.25)--(3.75,-1.35);
+      \node[anchor=west] at (3.95,-0.55) {$\dfrac{\ket{00}+\ket{11}}{\sqrt2}$};
+      \node[introtag,draw=stab,fill=stab!10,anchor=north] at (2.6,-2.05) {maximally entangled};
+    \end{tikzpicture}\\[4pt]
+    
+    \tikz\node[introtag,draw=good,fill=good!12] {only Clifford gates $\Rightarrow$ classically easy};
   \end{columns}
-  \vspace{0.4em}
-  \intuition{all the ``hardness'' of a computation can be pushed into special input states. Magic = how non-stabilizer these inputs are.}
+  \vspace{0.9em}
+  \centering
+  \pause
+  \begin{tikzpicture}
+    \node[draw=magic,fill=magic!10,rounded corners=6pt,line width=1.2pt,text width=0.9\textwidth,align=center,inner sep=10pt]
+      {\large How do we \textbf{quantify} the non-classical resource beyond Clifford ---\\ \alert{\textbf{magic}} --- in large, entangled many-qubit systems?};
+  \end{tikzpicture}
+  \note{Bell circuit: H then CNOT gives (|00>+|11>)/sqrt2; each qubit alone is maximally mixed = maximal entanglement for 2 qubits. Same for n qubits: H + a chain of CNOTs gives GHZ; cluster states, n/2 Bell pairs across a cut -- all Clifford, all easy. Previous work: small systems, or Wigner negativity (odd dimensions only).}
 \end{frame}
 
-\begin{frame}{Magic as a distance from the stabilizer polytope}
+% ---------------------------------------------------------------------
+\begin{frame}{Outline}
   \centering
-  \begin{tikzpicture}[scale=1.08]
-    \stabfig
-    \node[anchor=north west,text width=6.3cm,font=\small,align=left] at (3.2,2.1) {%
-      \textcolor{stab}{\bfseries Vertices:} the 6 stabilizer states of one qubit.\\[3pt]
-      \textcolor{stab}{\bfseries Octahedron = STAB:} their mixtures, the \emph{free}, classically simulable states.\\[5pt]
-      \textcolor{good!75!black}{\bfseries Clifford group:} the 24 rotations mapping the octahedron to itself. Cliffords only shuffle vertices $\Rightarrow$ never leave STAB.\\[5pt]
-      \textcolor{magic}{\bfseries $T$ gate:} $\pi/4$ rotation, pushes $\ket{+}$ \emph{outside}. Dotted lines: the ``distance'' magic measures quantify.\\[5pt]
-      \textbf{$n$ qubits:} polytope in $4^n\!-\!1$ dimensions with $2^{\Theta(n^2)}$ vertices.};
+  \begin{tikzpicture}[box/.style={draw=stab,fill=stab!10,rounded corners=5pt,text width=3.8cm,align=center,minimum height=1.5cm,font=\normalsize\bfseries,execute at begin node={\hyphenpenalty=10000}},
+                      ar/.style={-{Stealth},very thick,gray!70}]
+    \node[box] (a) at (0,0) {Stabilizer formalism and magic};
+    \node[box] (b) at (4.6,0) {Measuring magic};
+    \node[box] (c) at (9.2,0) {How magical can $n$ qubits be?};
+    \node[box] (d) at (0,-2.6) {Hypergraph states and Boolean functions};
+    \node[box,draw=magic,fill=magic!10] (e) at (4.6,-2.6) {Magic and computational power};
+    \node[box,draw=good,fill=good!10] (f) at (9.2,-2.6) {Magic in phases of matter};
+    \draw[ar] (a)--(b); \draw[ar] (b)--(c);
+    \draw[ar] (c.south) -- ++(0,-0.4) -| (d.north);
+    \draw[ar] (d)--(e); \draw[ar] (e)--(f);
   \end{tikzpicture}
 \end{frame}
 
-\begin{frame}{Why many-body magic is hard --- and new}
-  \begin{columns}[c]
-    \column{0.52\textwidth}
-    \centering
-    \begin{tikzpicture}[x=0.95cm,y=0.42cm]
-      \draw[-{Stealth}] (0,0)--(5.6,0) node[right,font=\scriptsize]{$n$};
-      \draw[-{Stealth}] (0,0)--(0,7.3) node[above,font=\scriptsize]{$\log_{10}$ (\#)};
-      \foreach \n/\s/\d in {1/0.78/0.48,2/1.78/1.18,3/3.03/1.8,4/4.56/2.4,5/6.38/3.0}{
-        \fill[stab] (\n-0.32,0) rectangle (\n,\s);
-        \fill[gray!50] (\n,0) rectangle (\n+0.32,\d);
-        \node[below,font=\scriptsize] at (\n,0) {\n};}
-      \node[font=\scriptsize,stab,anchor=west] at (0.3,6.8) {\# pure stabilizer states};
-      \node[font=\scriptsize,gray,anchor=west] at (0.3,6.0) {dimension $4^n-1$};
-      \node[font=\scriptsize,anchor=south,stab] at (4.68,6.38) {$2.4\!\times\!10^6$};
-    \end{tikzpicture}
+% =====================================================================
+\section{Stabilizer formalism and magic}
+% =====================================================================
 
-    \scriptsize $|\STAB_n|=2^n\prod_{k=0}^{n-1}(2^{n-k}+1)\approx 2^{n^2/2}$
-    \column{0.45\textwidth}
-    \begin{block}{Previous work}
-      \small
-      \begin{itemize}
-        \item Mostly few qubits / weakly correlated states.
-        \item Nice tools (discrete Wigner function, \emph{mana}) only for \alert{odd prime} dimensions --- not qubits.
-      \end{itemize}
-    \end{block}
-    \begin{block}{This paper}
-      \small Magic of genuinely many-body, \emph{strongly entangled} qubit states.
-    \end{block}
+\begin{frame}{Pauli group, Clifford group, stabilizer states}
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    % row 1: Pauli group
+    \node[introlabel] at (0,0) {Pauli group $\Pgrp$};
+    \node[anchor=west,text width=10cm] at (1.9,0) {tensor products of $I,\ X,\ Y,\ Z$ \ (with phases $\pm1,\pm i$)\\[2pt] e.g.\ \ $X\otimes Z\otimes I$};
+    % row 2: Clifford group
+    \pause
+    \node[introlabel] at (0,-2.15) {Clifford group $\Cgrp$};
+    \node[anchor=west,text width=11cm] at (1.9,-2.15) {unitaries that map Paulis to Paulis\\[3pt]
+      $\Cgrp=\{U:\ UPU^\dagger\in\Pgrp\ \ \forall P\in\Pgrp\}$\\[3pt] generated by $H,\ S=\mathrm{diag}(1,i),\ \mathrm{CNOT}$};
+    % row 3: stabilizer states
+    \pause
+    \node[introlabel] at (0,-4.3) {stabilizer states};
+    \node[anchor=west,text width=11cm] at (1.9,-4.3) {$\ket\psi=U\ket{0}^{\otimes n}$ with $U\in\Cgrp$, \ \ e.g.\ $\ket0,\ \ket+,\ \tfrac{1}{\sqrt2}(\ket{00}+\ket{11})$\\[3pt]
+      $\STAB$ = all mixtures of stabilizer states};
+  \end{tikzpicture}
+  \note{Clifford gates only rotate Paulis into Paulis. Stabilizer states can be highly entangled (Bell, GHZ, cluster, toric code).}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Gottesman--Knill: why Clifford circuits are easy}
+  \begin{block}{Theorem (Gottesman--Knill)}
+    Stabilizer input + Clifford gates + Pauli measurements can be simulated efficiently on a classical computer.
+  \end{block}
+  \vspace{0.3em}
+  \begin{columns}[T]
+    \column{0.47\textwidth}
+    \pause
+    \textbf{Describe $\ket\psi$ by its stabilizer generators}\\[2pt]
+    \small Paulis $g_i$ with \ $g_i\ket\psi=\ket\psi$\\ (measuring $g_i$ gives $+1$ for sure)
+    \vspace{0.5em}
+
+    \normalsize
+    
+    \begin{tabular}{@{}lll@{}}
+      1 qubit: & $\ket0$ & \introchk{Z}\\[6pt]
+      2 qubits: & $\tfrac{1}{\sqrt2}(\ket{00}+\ket{11})$ & \introchk{XX}\ \introchk{ZZ}
+    \end{tabular}
+    \vspace{0.6em}
+
+    
+    $n$ generators fix the state $\Rightarrow$\\ \alert{$n$ labels instead of $2^n$ amplitudes}
+    \column{0.5\textwidth}
+    \pause
+    \textbf{Why the simulation is cheap}
+    \vspace{0.3em}
+    \begin{itemize}
+      \item \textbf{Clifford gate $U$:} each generator $g_i\mapsto Ug_iU^\dagger$ is again a Pauli $\Rightarrow$ just \emph{relabel} the $n$ generators.
+      
+      \item \textbf{Pauli measurement $P$:} outcome is certain if $P$ follows from the generators, otherwise a fair coin flip.
+    \end{itemize}
+    \vspace{0.3em}
+    
+    $\Rightarrow$ relabelling + coin flips: polynomial cost,\\ \alert{even for maximally entangled states}
   \end{columns}
+  \note{Worked example (|00> -> Bell, tracking the stabilizer generators) and why a Toffoli breaks this: backup slides.}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{What is magic?}
+  \begin{block}{Magic = non-stabilizerness}
+    how far a state is from the closest stabilizer state, i.e.\ from the set $\STAB$
+  \end{block}
+  \vspace{0.4em}
+  \centering
+  \begin{tikzpicture}[x=1.12cm,y=1.12cm]
+    
+    % all states S
+    \fill[gray!8] (0,0) ellipse (5.6 and 2.45);
+    \draw[gray!70,thick] (0,0) ellipse (5.6 and 2.45);
+    \node[gray!60!black,font=\Large] at (-3.9,1.45) {$\mathcal S$};
+    \node[gray!60!black] at (-3.9,0.95) {all states};
+    
+    % STAB
+    \fill[stab!22] (-0.6,-0.15) ellipse (2.6 and 1.45);
+    \draw[stab,very thick] (-0.6,-0.15) ellipse (2.6 and 1.45);
+    \node[stab,font=\Large\bfseries] at (-0.9,0.05) {STAB};
+    \node[stab!80!black] at (-0.9,-0.55) {classically simulable};
+    % a magic state and its distance to STAB
+    \coordinate (psi) at (3.55,1.05);
+    \coordinate (near) at ($(-0.6,-0.15)+({2.6*cos(27)},{1.45*sin(27)})$);
+    
+    \fill[magic] (psi) circle (3.2pt) node[above right,magic,font=\Large] {$\ket\psi$};
+    
+    \draw[magic,densely dotted,line width=1.6pt] (psi)--(near);
+    \fill[stab] (near) circle (2.2pt);
+    \node[magic,font=\large\bfseries,anchor=north west] at ($(near)!0.5!(psi)+(0.15,-0.05)$) {magic};
+  \end{tikzpicture}
+  \note{Pure stabilizer states are the corners of STAB (a polytope); here drawn as a smooth region. Magic is the distance from |psi> to STAB, e.g. D_min = -log of the best overlap with a stabilizer state. Hand-over to Clara: how do we measure this distance?}
 \end{frame}

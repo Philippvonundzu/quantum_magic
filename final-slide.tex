@@ -1,0 +1,27 @@
+% Final slide (wizard blows up the stabilizer polytope). Needs wizard.tex in the preamble.
+% Use it in place of the plain 'Thank you / Questions' frame.
+\begin{frame}[plain]
+  \centering
+  \begin{tikzpicture}
+    \useasboundingbox (-1,-1.0) rectangle (12.6,5.0);
+    % the duel
+    \begin{scope}[shift={(0.6,0)},scale=1.9] \wizard \end{scope}
+    \foreach \x/\y in {2.6/1.6,4.4/1.62,6.2/1.6} {\fill[orange,opacity=0.18] (\x,\y) circle (0.09);}
+    \begin{scope}[shift={(7.2,1.6)},scale=1.7] \fireball \end{scope}
+    % exploding polytope
+    \node[star,star points=13,star point ratio=1.9,minimum size=3.3cm,fill=yellow!70!orange,draw=red!70!orange,thick] at (9.3,1.6) {};
+    \node[star,star points=11,star point ratio=1.7,minimum size=2.1cm,fill=orange!60!yellow] at (9.3,1.6) {};
+    \begin{scope}[shift={(9.3,1.6)},scale=0.55,rotate=17]
+      \draw[stab,thick,fill=stab!25] (0:1)--(60:1)--(120:1)--(180:1)--(240:1)--(300:1)--cycle;
+      \node[font=\scriptsize\bfseries,stab!70!black,rotate=-17] at (0,0) {STAB};
+    \end{scope}
+    \foreach \a/\r in {20/1.95,75/2.05,140/1.9,200/2.0,255/1.95,320/2.05}
+      {\fill[stab] ($(9.3,1.6)+(\a:\r)$) circle (2pt);}
+    \node[font=\scriptsize,gray,anchor=north] at (9.3,-0.55) {$\Dmin\approx n$: Gottesman--Knill cannot save you now.};
+    % text
+    \node[font=\LARGE\bfseries] at (5.8,4.4) {Thank you! \ Questions?};
+  \end{tikzpicture}
+
+  \small\textit{Fine print:} questions with $\Dmin\ge n-O(\log n)$ will be answered by random guessing ---\\
+  provably as good as anything we could do (Theorem 5).
+\end{frame}

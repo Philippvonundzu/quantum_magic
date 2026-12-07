@@ -2,7 +2,7 @@
 % (Edit only this file to avoid merge conflicts.)
 
 % =====================================================================
-\section{How magical can $n$ qubits be?}
+\section{How magical can n qubits be?}
 % =====================================================================
 
 \begin{frame}{Upper bounds: magic is at most $\approx n$}
@@ -35,6 +35,105 @@
   \note{Thm 2 proof: LP duality + Pauli group splits into 2^n+1 stabilizer groups (backup slide). Contrast coherence where LR is infinite.}
 \end{frame}
 
+
+\begin{frame}{Theorem 3: randomly chosen states are almost maximally magical}
+    \begin{theorem}
+Let $|\psi\rangle$ be a random $n$-qubit state drawn from the Haar measure. Then for any $n \geq 6$,
+\begin{equation}
+\Pr\left\{\mathfrak{D}_{\min}(\Psi)\leq \gamma\right\}
+<
+\exp\left(0.54n^2-2^{n-\gamma}\right).
+\tag{14}
+\end{equation}
+
+This implies that
+\begin{equation}
+\Pr\left\{
+\mathfrak{D}_{\min}(\Psi)
+<
+n-2\log n-0.63
+\right\}
+<
+\exp\left(-n^2\right).
+\tag{15}
+\end{equation}
+\end{theorem}
+
+\end{frame}
+\begin{frame}{Proof sketch of Theorem 3}
+\vspace{0.5cm}
+  \begin{columns}[c]
+    \column{0.7\textwidth}
+        \textbf{Haar measure} is the uniform distribution over pure states, such that $U\ket{0}^{\otimes n}$ with $U$ unitarily invariant, so no state is favored. The overlap of $|\psi\rangle$ with any fixed state $|\phi\rangle$ has the same distribution. If $\alpha = |\langle \phi|\psi\rangle |^2$
+        
+    $$ p(\alpha)=(2^n-1)(1-\alpha)^{2^n-2} $$$$\Rightarrow\ \Pr[\alpha\ge\beta] = (1-\beta)^{2^n-1} \le e^{-(2^n-1)\beta}$$.
+    \column{0.3\textwidth}
+    \centering
+    \begin{tikzpicture}[x=3.4cm,y=0.32cm]
+  \draw[-{Stealth}] (0,0)--(1.05,0) node[right,font=\scriptsize]{$\alpha$};
+  \draw[-{Stealth}] (0,0)--(0,8.4) node[above,font=\scriptsize]{$p(\alpha)$};
+  \node[below,font=\scriptsize] at (1,0) {1};
+  \node[below,font=\scriptsize] at (0,0) {0};
+  \draw[stab!50,thick,domain=0:1,samples=60] plot (\x,{3*(1-\x)^2});
+  \draw[stab,thick,domain=0:1,samples=80] plot (\x,{7*(1-\x)^6});
+  \begin{scope}\clip (0,0) rectangle (1,8);
+    \draw[magic,thick,domain=0:1,samples=150] plot (\x,{15*(1-\x)^14});
+  \end{scope}
+  % etiquetas pegadas a cada curva
+  \node[stab!50,font=\scriptsize,anchor=west] at (0.30,1.5) {$n=2$};
+  \node[stab,font=\scriptsize,anchor=west]    at (0.13,3.2) {$n=3$};
+  \node[magic,font=\scriptsize,anchor=west]   at (0.07,5.4) {$n=4$};
+\end{tikzpicture}
+
+  \end{columns}
+\pause
+ Considering the union of all possible $|\psi\rangle \in STAB$ \[
+\Pr\left\{ 
+\max_{\phi\in\mathrm{STAB}_n}
+|\langle\phi|\psi\rangle|^2
+\geq \epsilon
+\right\}
+\leq
+\underbrace{|\mathrm{STAB}_n|}_{\simeq 2^{n^2/2}}\cdot
+e^{\left(-(2^n-1)\epsilon\right)}\leq e^{\left(0.54n^2-2^{n-\gamma}\right)}\qquad \text{Idea: }2^{n^2/2} e^{\left(-((2^n)^2\epsilon\right)}\rightarrow 0 
+\]
+\pause
+As $\mathfrak{D}_{\min}(\Psi) =-\log \max_{\phi \in STAB} |\langle \Psi | \phi \rangle|^2$, we find,
+$\Pr\left\{\mathcal{D}_{\min}(\psi)\leq \gamma\right\}
+<
+\exp\left(0.54n^2-2^{n-\gamma}\right)$
+\end{frame}
+
+
+
+\begin{frame}{Theorem 4: Existence of maximally magical states}
+    \begin{theorem}\label{thm:4}
+For any $n$,$
+  \max_{\rho\in\mathcal{S}(\mathcal{H}_2^{\otimes n})}
+  \mathfrak{D}_{\min}(\rho) > n - 2\log n + 0.96.
+  $
+The bound can be improved to
+\begin{equation}
+  \max_{\rho\in\mathcal{S}(\mathcal{H}_2^{\otimes n})}
+  \mathfrak{D}_{\min}(\rho) > n - 2\log n - \log\ln 2 + 1 + \epsilon
+\end{equation}
+for any $\epsilon>0$, for sufficiently large $n$. (For any $\epsilon>0$, there exists some $N\in\mathbb{N}$ such that for any $n\ge N$, the above bound holds.)
+\end{theorem}
+\pause
+\textbf{Proof sketch of Theorem 4}
+  \begin{itemize}
+    \item Take a Haar-random state $\ket\psi$.
+    \item Theorem 3: $\Pr[\mathfrak{D}_{\min}(\psi)\le\gamma]<1$
+          whenever $\gamma < n-2\log n - \text{const}$.
+    \item Probability of failing $<1$ $\Rightarrow$ some state does not fail
+          $\Rightarrow$ $\max_\rho \mathfrak{D}_{\min}(\rho)>\gamma$.
+  \end{itemize}
+  \vspace{0.3em}
+  \small The constant ($0.96$, or $1-\log\ln2$ for large $n$) only comes from
+  how precisely we count stabilizer states.
+\end{frame}
+
+\iffalse
 \begin{frame}{Haar-random states}
   \begin{columns}[c]
     \column{0.52\textwidth}
@@ -116,4 +215,6 @@
     \item Magic-based classical simulators give \emph{no} gain on generic states.
   \end{itemize}
   \intuition{almost every state is as magical as it can be --- yet we cannot write down one explicitly.}
+
 \end{frame}
+\fi

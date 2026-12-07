@@ -2,8 +2,81 @@
 % (Edit only this file to avoid merge conflicts.)
 
 % =====================================================================
-\section{Measuring magic}
+
 % =====================================================================
+\section{How do we measure magic?}
+\begin{frame}{Metrics of magic I}
+\begin{center}
+    \alert{\Large  Distances}
+\end{center}
+    \begin{columns}[c]
+    \column{0.5\textwidth}
+    
+        \textbf{Min-relative entropy of magic}
+        \begin{equation}
+            \mathfrak{D}_{\min}(\rho) =\min_{\sigma\in \text{STAB}}\text{D}_{min}(\rho||\sigma)
+        \end{equation}
+        \begin{equation*}
+            \text{D}_{min}(\rho||\sigma):=-\log (Tr(\Pi_{\rho}\sigma))
+        \end{equation*}
+        For pure state, $\mathfrak{D}_{\min}(\Psi) =-\log \max_{\phi \in STAB} |\langle \Psi | \phi \rangle|^2$.\\
+        
+        \vspace{0.5cm}
+        
+        \intuition{How much does the state overlap with the closest stabilizer state?}
+        \column{0.50\textwidth}
+         \textbf{Max-relative entropy of magic}
+        \begin{equation}
+            \mathfrak{D}_{\max}(\rho) =\min_{\sigma\in \text{STAB}}\text{D}_{\max}(\rho||\sigma)
+        \end{equation}
+        \begin{equation*}
+            \text{D}_{\max}(\rho||\sigma):=-\log\min\{\lambda:\rho \leq \lambda \sigma\}
+        \end{equation*}
+        \vspace{0.5cm}
+        
+        \intuition{How much must I scale a stabilizer state to dominate my quantum state?}
+    
+ 
+    
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Metrics of magic II}
+\begin{center}
+%orange box in S, STAB
+    \alert{\Large  Robustness}
+\end{center}
+    \begin{columns}[c]
+    \column{0.5\textwidth}
+    \textbf{Generalized robustness of magic}
+        \begin{equation}
+            \mathfrak{D}_{\max}(\rho) = \log (1+R_g(\rho))
+        \end{equation}
+        \begin{equation*}
+            R_g(\rho) = \min s\geq 0 \quad s.t.\quad \rho \in (1+s)\text{STAB} - s\textcolor{blue}{\mathcal{S}} 
+        \end{equation*}
+    \column{0.50\textwidth}
+         
+         \textbf{Free robustness of magic}
+        \begin{equation}
+            \text{LR}(\rho) = \log (1+R(\rho))
+        \end{equation}
+        \begin{equation*}
+            R(\rho) = \min s\geq 0 \quad s.t.\quad \rho \in (1+s)\text{STAB} - s\textcolor{blue}{\text{STAB}}
+        \end{equation*}
+        
+    
+  \end{columns}
+  \intuition{amount of “noise” needed to erase the resource (magic) upon mixture}
+  %\pause
+  %\begin{equation*}
+  %    \forall \rho \quad \mathfrak{D}_{\min}(\rho) %\leq\mathfrak{D}_{\max}(\rho)\leq \text{LR}(\rho)
+  %\end{equation*}
+  %A magic measure $f$ will be 'consistent' if $\forall \rho \quad \mathfrak{D}_{\min}(\rho) \leq f\leq \text{LR}(\rho)$
+\end{frame}
+
+
+=====================================================================
 
 \begin{frame}{Three ways to measure the distance to STAB}
   \centering

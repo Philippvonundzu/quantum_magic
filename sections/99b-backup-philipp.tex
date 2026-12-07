@@ -1,0 +1,66 @@
+% Owner: Philipp — backup slides for the introduction
+% (Gottesman--Knill worked example, why a Toffoli breaks it, one-qubit octahedron).
+% Included in main.tex after sections/99-backup (i.e. after \appendix).
+% Uses \introchk from sections/01-motivation.tex and \stabfig from preamble.tex.
+
+\begin{frame}{Backup: Gottesman--Knill example --- tracking the stabilizer generators}
+  \centering
+  \begin{tikzpicture}[stt/.style={draw=stab,fill=stab!8,rounded corners=4pt,minimum width=2.9cm,minimum height=1.6cm,align=center},
+                      ar/.style={-{Stealth},very thick,gray!70},every node/.style={text=black}]
+    \node[stt] (s0) at (0,0) {$\ket{00}$\\[4pt]\introchk{Z\,I}\ \introchk{I\,Z}};
+    \node[stt] (s1) at (5,0) {$\ket{+}\ket{0}$\\[4pt]\introchk{\textcolor{magic}{X}\,I}\ \introchk{I\,Z}};
+    \node[stt] (s2) at (10,0) {$\tfrac{1}{\sqrt2}(\ket{00}+\ket{11})$\\[4pt]\introchk{X\,\textcolor{magic}{X}}\ \introchk{\textcolor{magic}{Z}\,Z}};
+    \draw[ar] (s0)--(s1) node[midway,above]{$H$ on qubit 1} node[midway,below,font=\small]{$Z\to X$};
+    \draw[ar] (s1)--(s2) node[midway,above]{CNOT} node[midway,below,font=\small,align=center]{$XI\to XX$\\$IZ\to ZZ$};
+  \end{tikzpicture}
+  \vspace{1em}
+  \begin{itemize}
+    \item Rules are fixed lookup tables: $HXH=Z$, $HZH=X$; CNOT copies $X$ from control to target and $Z$ from target to control.
+    \item Only 2 labels are rewritten per step --- yet the result is maximally entangled.
+    \item Verify: $XX\ket{\Phi^+}=\ket{\Phi^+}$ and $ZZ\ket{\Phi^+}=\ket{\Phi^+}$, and no other 2-qubit state passes both.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Backup: why a Toffoli gate breaks the bookkeeping}
+  \begin{columns}[c]
+    \column{0.52\textwidth}
+    \textbf{Toffoli} (CCNOT) is \emph{not} Clifford:
+    \[\mathrm{Tof}\;X_1\;\mathrm{Tof}=X_1\,\mathrm{CNOT}_{23}
+      =\tfrac12\big(X_1+X_1Z_2+X_1X_3-X_1Z_2X_3\big)\]
+    one stabilizer generator $\to$ a \alert{sum of four} Pauli strings.
+    \vspace{0.5em}
+    \begin{itemize}
+      \item The list of $n$ labels no longer describes the state $\Rightarrow$ the description \alert{branches}.
+      \item Every further non-Clifford gate multiplies the branches $\Rightarrow$ cost grows exponentially.
+      \item Toffoli $+\,H$ is universal; $\mathrm{Tof}=H_3\,CCZ\,H_3$ --- the same CCZ as in hypergraph states.
+    \end{itemize}
+    \column{0.45\textwidth}
+    \centering
+    \begin{tikzpicture}[level distance=1.3cm,
+        level 1/.style={sibling distance=1.55cm},
+        level 2/.style={sibling distance=0.36cm,level distance=1.05cm},
+        dot/.style={circle,fill=stab,inner sep=2pt},
+        lab/.style={draw=stab,fill=stab!12,rounded corners=2pt,font=\footnotesize,inner sep=2.5pt},
+        edge from parent/.style={draw,gray}]
+      \node[draw=magic,fill=magic!15,rounded corners=2pt,inner sep=3pt] {$X_1$}
+        child {node[lab] {$X_1$} child{node[dot]{}} child{node[dot]{}} child{node[dot]{}} child{node[dot]{}}}
+        child {node[lab] {$X_1Z_2$} child{node[dot]{}} child{node[dot]{}} child{node[dot]{}} child{node[dot]{}}}
+        child {node[lab] {$X_1X_3$} child{node[dot]{}} child{node[dot]{}} child{node[dot]{}} child{node[dot]{}}}
+        child {node[lab] {$X_1Z_2X_3$} child{node[dot]{}} child{node[dot]{}} child{node[dot]{}} child{node[dot]{}}};
+    \end{tikzpicture}
+
+    \small 1 Toffoli: 4 branches; \ 2 Toffolis: up to 16
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Backup: one qubit --- the stabilizer octahedron}
+  \centering
+  \begin{tikzpicture}[scale=1.05]
+    \stabfig
+    \node[anchor=north west,text width=6.4cm,align=left] at (3.2,2.1) {%
+      \textcolor{stab}{\bfseries Vertices:} the 6 stabilizer states of one qubit.\\[3pt]
+      \textcolor{stab}{\bfseries Octahedron = STAB:} all their mixtures.\\[5pt]
+      \textcolor{good!75!black}{\bfseries Cliffords:} the 24 rotations of the octahedron --- vertices go to vertices.\\[5pt]
+      \textcolor{magic}{\bfseries Most magical:} $\ket F$ above a face centre ($\Dmin\approx0.34$), $T\ket+$ above an edge ($\Dmin\approx0.23$).};
+  \end{tikzpicture}
+\end{frame}
