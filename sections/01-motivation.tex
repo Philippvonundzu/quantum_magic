@@ -46,37 +46,21 @@
       \fill (2.3,0) circle (2.6pt); \draw[thick] (2.3,0)--(2.3,-1.32); \draw[thick] (2.3,-1.1) circle (6.5pt);
       \draw[decorate,decoration={brace,amplitude=6pt}] (3.75,0.25)--(3.75,-1.35);
       \node[anchor=west] at (3.95,-0.55) {$\dfrac{\ket{00}+\ket{11}}{\sqrt2}$};
-      \node[introtag,draw=stab,fill=stab!10,anchor=north] at (2.6,-2.05) {maximally entangled};
+      \node[introtag,draw=stab,fill=stab!10,anchor=north] at (2.6,-2.05) {maximally entangled, BUT classically easy};
     \end{tikzpicture}\\[4pt]
     
-    \tikz\node[introtag,draw=good,fill=good!12] {only Clifford gates $\Rightarrow$ classically easy};
   \end{columns}
   \vspace{0.9em}
   \centering
   \pause
   \begin{tikzpicture}
     \node[draw=magic,fill=magic!10,rounded corners=6pt,line width=1.2pt,text width=0.9\textwidth,align=center,inner sep=10pt]
-      {\large How do we \textbf{quantify} the non-classical resource beyond Clifford ---\\ \alert{\textbf{magic}} --- in large, entangled many-qubit systems?};
+      {\large How do we \textbf{quantify} this non-classical "\alert{magical}" resource?};
   \end{tikzpicture}
   \note{Bell circuit: H then CNOT gives (|00>+|11>)/sqrt2; each qubit alone is maximally mixed = maximal entanglement for 2 qubits. Same for n qubits: H + a chain of CNOTs gives GHZ; cluster states, n/2 Bell pairs across a cut -- all Clifford, all easy. Previous work: small systems, or Wigner negativity (odd dimensions only).}
 \end{frame}
 
 % ---------------------------------------------------------------------
-\begin{frame}{Outline}
-  \centering
-  \begin{tikzpicture}[box/.style={draw=stab,fill=stab!10,rounded corners=5pt,text width=3.8cm,align=center,minimum height=1.5cm,font=\normalsize\bfseries,execute at begin node={\hyphenpenalty=10000}},
-                      ar/.style={-{Stealth},very thick,gray!70}]
-    \node[box] (a) at (0,0) {Stabilizer formalism and magic};
-    \node[box] (b) at (4.6,0) {Measuring magic};
-    \node[box] (c) at (9.2,0) {How magical can $n$ qubits be?};
-    \node[box] (d) at (0,-2.6) {Hypergraph states and Boolean functions};
-    \node[box,draw=magic,fill=magic!10] (e) at (4.6,-2.6) {Magic and computational power};
-    \node[box,draw=good,fill=good!10] (f) at (9.2,-2.6) {Magic in phases of matter};
-    \draw[ar] (a)--(b); \draw[ar] (b)--(c);
-    \draw[ar] (c.south) -- ++(0,-0.4) -| (d.north);
-    \draw[ar] (d)--(e); \draw[ar] (e)--(f);
-  \end{tikzpicture}
-\end{frame}
 
 % =====================================================================
 \section{Stabilizer formalism and magic}
@@ -122,21 +106,18 @@
     \end{tabular}
     \vspace{0.6em}
 
-    
-    $n$ generators fix the state $\Rightarrow$\\ \alert{$n$ labels instead of $2^n$ amplitudes}
-    \column{0.5\textwidth}
+        \column{0.5\textwidth}
     \pause
     \textbf{Why the simulation is cheap}
     \vspace{0.3em}
     \begin{itemize}
-      \item \textbf{Clifford gate $U$:} each generator $g_i\mapsto Ug_iU^\dagger$ is again a Pauli $\Rightarrow$ just \emph{relabel} the $n$ generators.
-      
-      \item \textbf{Pauli measurement $P$:} outcome is certain if $P$ follows from the generators, otherwise a fair coin flip.
+      \item \textbf{Clifford gate $U$:} each generator $g_i\mapsto Ug_iU^\dagger$ is again a set of Paulis \\ $\Rightarrow$ just \emph{relabel} the $n$ generators.
     \end{itemize}
     \vspace{0.3em}
-    
-    $\Rightarrow$ relabelling + coin flips: polynomial cost,\\ \alert{even for maximally entangled states}
   \end{columns}
+  \centering
+  \Large $n$ generators fix the state \\ $\Rightarrow$ \alert{$n$ labels instead of $2^n$ amplitudes}
+
   \note{Worked example (|00> -> Bell, tracking the stabilizer generators) and why a Toffoli breaks this: backup slides.}
 \end{frame}
 
