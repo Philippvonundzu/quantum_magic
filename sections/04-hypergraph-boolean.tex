@@ -29,10 +29,10 @@
     \begin{itemize}
       \item $G = \{V,E\}$ with $n$ vertices $V$ and edges $E$.
       \item n-qubit graph state:
-      \begin{equation}
+      \begin{equation*}
           |\Psi_G\rangle := \prod_{\substack{i_1,i_2\in V\\
 \{i_1,i_2\}\in E}}CZ_{i_1,i_2}H^{\otimes n}|0\rangle^{\otimes n}
-      \end{equation}
+      \end{equation*}
     \item $CZ,H\in$ Clifford Group $\Rightarrow$ Stabilizer states
     \end{itemize}
     %try to do it do it appears sequentially
@@ -77,10 +77,13 @@
       \item $\tilde{G} = \{V,E\}$ with $n$ vertices $V$ and hyperedges $E$.
       \item Hyperedges can contain $k\geq2$ vertices!
       \item n-qubit hypergraph state:
-      \begin{equation}
-          |\Psi_{\tilde{G}}\rangle := \prod_{\substack{i_1,\ldots,i_k\in V\\
-\{i_1,\ldots,i_k\}\in E}} C^{k-1}Z_{i_1...i_k}H^{\otimes n}|0\rangle^{\otimes n}
-      \end{equation}
+      \[
+|\Psi_{\tilde{G}}\rangle :=
+\prod_{\substack{i_1,\ldots,i_k\in V\\
+\{i_1,\ldots,i_k\}\in E}}
+\colorbox{magic!30}{$\displaystyle C^{k-1}Z_{i_1...i_k}$}
+H^{\otimes n}|0\rangle^{\otimes n}
+\]
       \item $C^{k-1}Z\notin$ Clifford Group for $k>2$$\Rightarrow$ Magic
     \end{itemize}
     \orangebox{Hypergraphs states - Family of many-body magic states}
@@ -88,8 +91,18 @@
 \end{frame}
 
 \begin{frame}{From hypergraphs to Boolean functions}
-$$|\Psi_{\tilde{G}}\rangle := \prod_{\substack{i_1,\ldots,i_k\in V\\
-\{i_1,\ldots,i_k\}\in E}} C^{k-1}Z_{i_1...i_k}H^{\otimes n}|0\rangle^{\otimes n} \Longrightarrow\ket\Psi=2^{-n/2}\sum_{x\in Z_2^n}(-1)^{f(x)}\ket{x}$$
+\[
+\overset{\raisebox{10pt}{\colorbox{stab!20}{$\text{\small Hypergraph states}$}}}{
+|\Psi_{\tilde{G}}\rangle :=
+\prod_{\substack{i_1,\ldots,i_k\in V\\
+\{i_1,\ldots,i_k\}\in E}}
+C^{k-1}Z_{i_1...i_k}H^{\otimes n}|0\rangle^{\otimes n}
+}
+\Longrightarrow
+\overset{\raisebox{10pt}{\colorbox{stab!20}{$\text{\small Boolean function}$}}}{
+\ket\Psi=2^{-n/2}\sum_{x\in Z_2^n}(-1)^{f(x)}\ket{x}
+}
+\]
 \orangebox{\centering \textbf{Boolean function} 
 $$f(x):Z^n_2 \Rightarrow Z_2 \quad \qquad f(x) = \sum_{\substack{i_1,\ldots,i_k\in V\\
 \{i_1,\ldots,i_k\}\in E}}x_{i_1}\ldots,x_{i_k}$$}
@@ -103,19 +116,19 @@ $$f(x):Z^n_2 \Rightarrow Z_2 \quad \qquad f(x) = \sum_{\substack{i_1,\ldots,i_k\
     \end{itemize}
 \end{frame}
 \begin{frame}{Magic properties of hypergraph states I}
-\begin{equation}
+\begin{equation*}
     \langle \Psi | \Psi' \rangle = 2^{-n} \sum_{x \in \mathbb{Z}_2^n} (-1)^{f(x) + f'(x)} = 1 - 2^{1-n} \mathrm{wt}(f + f')
-\end{equation}
-\orangebox{\textbf{Hamming weight}:$\mathrm{wt}(f)$. $\mathrm{wt}(f+f')$ measures the number of mismatches between $f$ and $f'$}
+\end{equation*}
+\orangebox{\textbf{Hamming weight} $\mathrm{wt}(f+f')$ measures the number of mismatches between $f$ and $f'$}
 
 \pause
 \begin{columns}[c]
     \column{0.45\textwidth}
     
     \centering \textbf{Nonquadraticity of $f$}
-    \begin{equation}
+    \begin{equation*}
         \chi(f) :=\min_{\text{quadratic }f'}\mathrm{wt}(f + f') 
-    \end{equation}
+    \end{equation*}
 
     \column{0.45\textwidth}
     \begin{tikzpicture}[c/.style={draw,minimum size=6mm,font=\small}]
@@ -134,10 +147,10 @@ $$f(x):Z^n_2 \Rightarrow Z_2 \quad \qquad f(x) = \sum_{\substack{i_1,\ldots,i_k\
   \pause
   Remembering $Q\subsetneq STAB$ and $\mathfrak{D}_{\min}(\Psi) =-\log \max_{\phi \in STAB} |\langle \Psi | \phi \rangle|^2$.
   \begin{alertblock}{Key bound}
-    \begin{equation}
+    \begin{equation*}
     \mathfrak{D}_{\min}(\Psi) \le -\log \max_{q \in Q} |\langle \Psi | q \rangle|^2 = -2 \log(1 - 2^{1-n}\chi(f))
     \label{eq:Dmin_chi1}
-\end{equation}
+\end{equation*}
 
   \end{alertblock}
 
@@ -165,11 +178,10 @@ $$f(x):Z^n_2 \Rightarrow Z_2 \quad \qquad f(x) = \sum_{\substack{i_1,\ldots,i_k\
 %\end{columns}
 %\pause
 \begin{block}{Modified Welch function -- Boolean function with the largest nonquadraticity}
-\begin{equation}
+\begin{equation*}
     \mathfrak{D}_{\min}(\Psi_{\mathrm{W}}) \le -\log \max_{q \in Q} |\langle \Psi_{\mathrm{W}} | q \rangle|^2 \approx 0.5n.
-\end{equation}
+\end{equation*}
 \end{block}
 
-How can we construct a many-body magical state with magic $\approx n$?
+How can we construct a many-body magical state with more magic?
 \end{frame}
-

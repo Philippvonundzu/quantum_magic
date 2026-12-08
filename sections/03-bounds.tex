@@ -114,15 +114,16 @@ n-2\log n-0.63
 
   \end{columns}
 \pause
- Considering the union of all possible $|\psi\rangle \in STAB$ \[
+ Considering the union of all possible $|\phi\rangle \in STAB$ \[
 \Pr\left\{ 
 \max_{\phi\in\mathrm{STAB}_n}
 |\langle\phi|\psi\rangle|^2
 \geq \epsilon
 \right\}
 \leq
-\underbrace{|\mathrm{STAB}_n|}_{\simeq 2^{n^2/2}}\cdot
-e^{\left(-(2^n-1)\epsilon\right)}\leq e^{\left(0.54n^2-2^{n-\gamma}\right)}\qquad \text{Idea: }2^{n^2/2} e^{\left(-((2^n)^2\epsilon\right)}\rightarrow 0 
+\underbrace{ |\mathrm{STAB}_n|}_{\simeq 2^{c_n n^2}}\cdot
+e^{\left(-(2^n-1)\epsilon\right)}\leq e^{\left(0.54n^2-2^{n+\log \epsilon}\right)}\qquad 
+\colorbox{ magic!30}{$\text{Idea: }2^{c_n n^2}e^{-2^n\epsilon}\rightarrow 0$}
 \]
 \pause
 As $\mathfrak{D}_{\min}(\Psi) =-\log \max_{\phi \in STAB} |\langle \Psi | \phi \rangle|^2$, we find,
@@ -147,17 +148,25 @@ The bound can be improved to
 for any $\epsilon>0$, for sufficiently large $n$. (For any $\epsilon>0$, there exists some $N\in\mathbb{N}$ such that for any $n\ge N$, the above bound holds.)
 \end{theorem}
 \pause
-\textbf{Proof sketch of Theorem 4}
-  \begin{itemize}
-    \item Take a Haar-random state $\ket\psi$.
-    \item Theorem 3: $\Pr[\mathfrak{D}_{\min}(\psi)\le\gamma]<1$
-          whenever $\gamma < n-2\log n - \text{const}$.
-    \item Probability of failing $<1$ $\Rightarrow$ some state does not fail
-          $\Rightarrow$ $\max_\rho \mathfrak{D}_{\min}(\rho)>\gamma$.
-  \end{itemize}
-  \vspace{0.3em}
-  \small The constant ($0.96$, or $1-\log\ln2$ for large $n$) only comes from
-  how precisely we count stabilizer states.
+\textbf{Proof idea:}
+
+Using the same argument as the previous theorem, but with $c_n$ constant,
+\[
+\Pr\{\mathfrak D_{\min}(\psi)\leq\gamma\}
+<
+2^{c_n n^2}e^{-2^{n-\gamma}}
+\]
+
+Therefore if
+\[
+\boxed{
+\gamma<n-2\log_2n-\log_2(c_n\ln2), 
+} \Rightarrow \Pr\{\mathfrak D_{\min}(\psi)\leq\gamma\}
+<
+1
+\]
+the probability is smaller than one, implying that
+\textbf{at least one state} has magic greater than $\gamma$.
 \end{frame}
 
 \iffalse
