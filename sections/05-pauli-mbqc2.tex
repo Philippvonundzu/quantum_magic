@@ -74,9 +74,11 @@
   \medskip
   $p(y)=\Tr(\Pi_y|\Psi\rangle\langle \Psi|)$ $\longrightarrow$ $p(y)=\sum_{j=1}^{2^{n-k}} |\langle s_{j}|\Psi\rangle|^2\le2^{n-k-\mathfrak{D}_{\min}(\Psi)}$ \\
   \medskip
-  Considered a success when $p(y)\ge\tfrac23$ $\longrightarrow$ $|\textmd{success}| \ge\ \frac{2^{-n+k+\mathfrak{D}_{\min}(\Psi)+1}}{3}$
+  Considered a success when $p(y)\ge\tfrac23$ $\longrightarrow$ $|\textmd{success}| \ge\ \frac{2^{-n+k+\mathfrak{D}_{\min}(\Psi)+1}}{3}$ \\
   \vspace{0.3em}
-
+  Randomly guess a state $\longrightarrow t\le3\log3\cdot2^{n-\mathfrak{D}_{\min}(\Psi)-1}$
+  \vspace{0.3em}
+  
   \begin{tikzpicture}[
       st/.style={draw=stab,fill=stab!8,rounded corners=4pt,text width=3.15cm,align=center,font=\small,minimum height=1.9cm},
       ar/.style={-{Stealth},very thick,gray!70}]
@@ -88,7 +90,7 @@
   \end{tikzpicture}
   \vspace{0.3em}
 
-  \intuition{too much magic $\Rightarrow$ flat outcomes $\Rightarrow$ many witnesses $\Rightarrow$ random search.}
+  % \intuition{too much magic $\Rightarrow$ flat outcomes $\Rightarrow$ many witnesses $\Rightarrow$ random search.}
   
   % \begin{columns}[c]
   %   \column{0.5\textwidth}
@@ -119,47 +121,47 @@
 \end{frame}
 
 % ---------------------------------------------------------------------
-\begin{frame}{Proof idea: flat outcomes $\Rightarrow$ many witnesses $\Rightarrow$ random search}
-  \centering
-  \begin{columns}[c]
-    \column{0.5\textwidth}
-    \centering
-    \begin{tikzpicture}[x=0.27cm,y=0.55cm]
-      \node[font=\scriptsize\bfseries] at (8,2.0) {medium magic: structured};
-      \foreach \i/\h/\c in {0/0.1/stab!60,1/0.05/stab!60,2/0.1/stab!60,3/0.08/stab!60,4/1.6/good,5/0.05/stab!60,6/0.1/stab!60,7/0.06/stab!60,8/0.08/stab!60,9/0.05/stab!60,10/1.3/good,11/0.1/stab!60,12/0.07/stab!60,13/0.05/stab!60,14/0.1/stab!60,15/0.06/stab!60}
-        {\fill[\c] (\i,0) rectangle (\i+0.8,\h);}
-      \draw (0,0)--(16,0);
-      \begin{scope}[yshift=-2.15cm]
-      \node[font=\scriptsize\bfseries] at (8,2.0) {high magic: nearly flat};
-      \foreach \i/\h/\c in {0/0.45/stab!60,1/0.57/stab!60,2/0.42/good,3/0.34/stab!60,4/0.51/stab!60,5/0.55/good,6/0.37/stab!60,7/0.37/stab!60,8/0.55/stab!60,9/0.50/good,10/0.34/stab!60,11/0.42/good,12/0.57/stab!60,13/0.45/stab!60,14/0.33/good,15/0.48/stab!60}
-        {\fill[\c] (\i,0) rectangle (\i+0.8,\h);}
-      \draw (0,0)--(16,0);
-      \node[font=\scriptsize] at (8,-0.35) {outcome strings $y$ \ (\textcolor{good!70!black}{green = valid solution})};
-      \end{scope}
-    \end{tikzpicture}
-    \column{0.47\textwidth}
-    \small
-    \textbf{How to read the picture}
-    \begin{itemize}
-      \item Medium magic: the distribution of outcomes $y$ can be peaked on the right answers. A quantum advantage is possible.
-      \item High magic: $p(y)$ is nearly flat, so the right answers must be \emph{many} and spread out.
-      \item Then a classical coin-flipper finds one just as easily.
-    \end{itemize}
-  \end{columns}
-  % \vspace{0.6em}
+% \begin{frame}{Proof idea: flat outcomes $\Rightarrow$ many witnesses $\Rightarrow$ random search}
+%   \centering
+%   \begin{columns}[c]
+%     \column{0.5\textwidth}
+%     \centering
+%     \begin{tikzpicture}[x=0.27cm,y=0.55cm]
+%       \node[font=\scriptsize\bfseries] at (8,2.0) {medium magic: structured};
+%       \foreach \i/\h/\c in {0/0.1/stab!60,1/0.05/stab!60,2/0.1/stab!60,3/0.08/stab!60,4/1.6/good,5/0.05/stab!60,6/0.1/stab!60,7/0.06/stab!60,8/0.08/stab!60,9/0.05/stab!60,10/1.3/good,11/0.1/stab!60,12/0.07/stab!60,13/0.05/stab!60,14/0.1/stab!60,15/0.06/stab!60}
+%         {\fill[\c] (\i,0) rectangle (\i+0.8,\h);}
+%       \draw (0,0)--(16,0);
+%       \begin{scope}[yshift=-2.15cm]
+%       \node[font=\scriptsize\bfseries] at (8,2.0) {high magic: nearly flat};
+%       \foreach \i/\h/\c in {0/0.45/stab!60,1/0.57/stab!60,2/0.42/good,3/0.34/stab!60,4/0.51/stab!60,5/0.55/good,6/0.37/stab!60,7/0.37/stab!60,8/0.55/stab!60,9/0.50/good,10/0.34/stab!60,11/0.42/good,12/0.57/stab!60,13/0.45/stab!60,14/0.33/good,15/0.48/stab!60}
+%         {\fill[\c] (\i,0) rectangle (\i+0.8,\h);}
+%       \draw (0,0)--(16,0);
+%       \node[font=\scriptsize] at (8,-0.35) {outcome strings $y$ \ (\textcolor{good!70!black}{green = valid solution})};
+%       \end{scope}
+%     \end{tikzpicture}
+%     \column{0.47\textwidth}
+%     \small
+%     \textbf{How to read the picture}
+%     \begin{itemize}
+%       \item Medium magic: the distribution of outcomes $y$ can be peaked on the right answers. A quantum advantage is possible.
+%       \item High magic: $p(y)$ is nearly flat, so the right answers must be \emph{many} and spread out.
+%       \item Then a classical coin-flipper finds one just as easily.
+%     \end{itemize}
+%   \end{columns}
+%   % \vspace{0.6em}
 
-  % \begin{columns}[T]
-  %   \column{0.5\textwidth}
-  %   \small
-  %   \textbf{Where $\Dmin$ enters:} $p(y)=\Tr(\Pi_y\Psi)$ is a sum of $2^{n-k}$ overlaps $|\braket{s_j|\Psi}|^2$ with stabilizer states, each $\le 2^{-\Dmin}$.
-  %   \column{0.47\textwidth}
-  %   \small
-  %   \textbf{Where $\NP$ enters:} the verifier makes ``many valid outcomes'' useful: we only need to \emph{recognise} a solution, not compute it.
-  % \end{columns}
-  % \vspace{0.4em}
-  \intuition{if no outcome box can be heavy, success requires many good boxes, and many good boxes means blind guessing works.}
-  \note{Blackboard: draw 2^k boxes, each of weight at most 2^(n-k-Dmin). To reach total weight 2/3 you need at least (2/3) 2^(k-n+Dmin) boxes, i.e. a fraction 2^(Dmin-n) of all strings. With Dmin = n - O(log n) that fraction is 1/poly(n), so poly(n) random guesses suffice. Adapted from Gross-Flammia-Eisert; the classical algorithm never needs the state or the measurement structure, only the verifier.}
-\end{frame}
+%   % \begin{columns}[T]
+%   %   \column{0.5\textwidth}
+%   %   \small
+%   %   \textbf{Where $\Dmin$ enters:} $p(y)=\Tr(\Pi_y\Psi)$ is a sum of $2^{n-k}$ overlaps $|\braket{s_j|\Psi}|^2$ with stabilizer states, each $\le 2^{-\Dmin}$.
+%   %   \column{0.47\textwidth}
+%   %   \small
+%   %   \textbf{Where $\NP$ enters:} the verifier makes ``many valid outcomes'' useful: we only need to \emph{recognise} a solution, not compute it.
+%   % \end{columns}
+%   % \vspace{0.4em}
+%   \intuition{if no outcome box can be heavy, success requires many good boxes, and many good boxes means blind guessing works.}
+%   \note{Blackboard: draw 2^k boxes, each of weight at most 2^(n-k-Dmin). To reach total weight 2/3 you need at least (2/3) 2^(k-n+Dmin) boxes, i.e. a fraction 2^(Dmin-n) of all strings. With Dmin = n - O(log n) that fraction is 1/poly(n), so poly(n) random guesses suffice. Adapted from Gross-Flammia-Eisert; the classical algorithm never needs the state or the measurement structure, only the verifier.}
+% \end{frame}
 
 % ---------------------------------------------------------------------
 \begin{frame}{Corollary 6: the ``Goldilocks'' picture}
@@ -174,7 +176,7 @@
     \fill[magic!55]  (7.4,0) rectangle (10,0.5);    % Haar-typical (Thm 3 band)
     \draw[thick] (0,0) rectangle (10,0.5);
     \node[font=\small] at (0,-0.3) {0}; \node[font=\small] at (10,-0.3) {$n$};
-    \node[font=\small,align=center] at (1.6,-0.8) {too little magic\\[-1pt]\scriptsize Gottesman--Knill $\to$ simulable};
+    \node[font=\small,align=center] at (1.6,-0.8) {too little magic\\[-1pt]\scriptsize Gottesman--Knill + simulable};
     \node[font=\small,align=center,good!70!black] at (5,-0.8) {useful regime\\[-1pt]\scriptsize medium magic + special structure};
     \node[font=\small,align=center] at (8.7,-0.8) {too much magic\\[-1pt]\scriptsize outcomes $\approx$ random};
     \node[font=\small] at (3.5,1.0) {$\Dmin(\Psi)$};
