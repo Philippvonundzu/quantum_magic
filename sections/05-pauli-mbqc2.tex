@@ -11,21 +11,20 @@
 % =====================================================================
 
 % ---------------------------------------------------------------------
-\begin{frame}{Pauli measurement-based quantum computation (MBQC)}
+\begin{frame}{Measurement-based quantum computation (MBQC)}
   \centering
   \begin{tikzpicture}[v/.style={circle,fill=magic!70,inner sep=2pt}]
     % resource state
     \foreach \i in {0,...,3} \foreach \j in {0,...,2} \node[v] (q\i\j) at (0.7*\i,0.7*\j) {};
     \foreach \i in {0,...,3} \foreach \j in {0,1} {\pgfmathtruncatemacro\jj{\j+1}\draw (q\i\j)--(q\i\jj);}
     \foreach \i in {0,1,2} \foreach \j in {0,...,2} {\pgfmathtruncatemacro\ii{\i+1}\draw (q\i\j)--(q\ii\j);}
-    \node[font=\small,align=center] at (1.05,-0.8) {resource state $\ket\Psi$\\\scriptsize prepared \emph{offline}: all the magic};
+    \node[font=\small,align=center] at (1.05,-0.8) {resource state $\ket\Psi$};
     % measurements
-    \draw[-{Stealth},thick] (2.4,0.7)--(3.9,0.7);
-    \node[draw,rounded corners,fill=stab!10,font=\small,align=center,minimum height=1.2cm] (cc) at (5.5,0.7) {Pauli measurements \\ $X,\ Z,\ X\!\otimes\!X,\dots$};
-    \draw[-{Stealth},thick] (7.2,0.7)--(8.7,0.7) node[midway,above,font=\scriptsize]{$y\in\{\pm1\}^k$};
+    \draw[-{Stealth},thick] (2.4,0.7)--(4.2,0.7);
+    \node[draw,rounded corners,fill=stab!10,font=\small,align=center,minimum height=1.2cm] (cc) at (5.5,0.7) {Measurements};
+    \draw[-{Stealth},thick] (6.8,0.7)--(8.7,0.7);
     \node[draw,rounded corners,fill=gray!10,font=\small,align=center,minimum height=1.2cm] (pc) at (9.6,0.7) {classical\\computer};
     \draw[-{Stealth},thick] (pc.south) -- ++(0,-0.6) -| node[pos=0.25,below,font=\scriptsize]{adaptive choice of next measurement} (cc.south);
-    \node[font=\scriptsize,align=center] at (7.5,1.75) {online: only Clifford-type operations};
   \end{tikzpicture}
   \vspace{0.3em}
   \begin{columns}[T]
@@ -34,24 +33,30 @@
     \textbf{Standard MBQC}:
     \begin{itemize}
       \item Only single-qubit measurements
-      \item Entenganglement is the resource
-      \item Resource is a stabilizer state so online measurements must provide the magic
+      \item Key ingeredient: entanglement in the resource state $\ket\Psi$
+      \item "Magic" is in the measurement bases
+      % \item Computational power comes from entanglement in the resource state $\ket\Psi$
+      % \item Too much entagnlement is useless
     \end{itemize}
     %Magic-state injection is the special case with an unentangled resource.
     \column{0.47\textwidth}
     \small
     \textbf{Pauli MBQC}: 
    \begin{itemize}
-      \item Only Pauli measurements (multiple qubits allowed)
-      \item All the magic must come from resource state$\ket\Psi$
+      \item Only Pauli measurements
+      \item Key ingeredient: magic in the resource state $\ket\Psi$
+      \item Magic is in the resource state $\ket\Psi$
+      % \item All the magic must come from resource state$\ket\Psi$
     \end{itemize}
     % \textbf{BPP}: problems a classical randomised algorithm solves in poly time.\\
     % \textbf{NP}: solutions can be \emph{checked} in poly time.\\[0.6em]
     % \textbf{Known useful resources:} Takeuchi--Morimae--Hayashi hypergraph state, Miller--Miyake state: Clifford$+$CCZ states with only ``medium'' magic.
   \end{columns}
   \vspace{0.3em}
-  %make this pretty
-  \orangebox{Standard MBQC asks how much \emph{entanglement} is too much. \\ Pauli MBQC asks how much \emph{magic} is too much.}
+  \begin{tikzpicture}
+    \node[draw=magic,fill=magic!10,rounded corners=6pt,line width=1.2pt,text width=0.9\textwidth,align=center,inner sep=10pt]
+      {\large Does more magic always mean more computational power?};
+  \end{tikzpicture}
   \note{\begin{itemize}
     \item  free online manipulations of a resource state
     \item Pauli measurements include joint ones like X tensor X, so entangled measurements are allowed, for generality.
@@ -61,29 +66,30 @@
 
 % ---------------------------------------------------------------------
 \begin{frame}{Theorem 5: too much magic is useless}
-  \begin{alertblock}{Theorem 5}
-    Pauli MBQC with any $n$-qubit resource state $\ket\Psi$ with $\Dmin(\Psi)\ge n-O(\log n)$ cannot achieve superpolynomial speedups over $\BPP$ machines for problems in $\NP$.
-  \end{alertblock}
+  \begin{theorem}
+    Pauli MBQC with any $n$-qubit resource state $\ket\Psi$ with $\mathfrak{D}_{\min}(\Psi)\ge n-O(\log n)$ cannot achieve superpolynomial speedups over $\BPP$ machines for problems in $\NP$.
+  \end{theorem}
   \pause
+  Suppose $k$ measurements of observables $P_i$ $\longrightarrow$ $y=y_1,\ldots,y_k$ with $2^k$ possible outcomes \\
+  \medskip
+  $p(y)=\Tr(\Pi_y|\Psi\rangle\langle \Psi|)$ $\longrightarrow$ $p(y)=\sum_{j=1}^{2^{n-k}} |\langle s_{j}|\Psi\rangle|^2\le2^{n-k-\mathfrak{D}_{\min}(\Psi)}$ \\
+  \medskip
+  Considered a success when $p(y)\ge\tfrac23$ $\longrightarrow$ $|\textmd{success}| \ge\ \frac{2^{-n+k+\mathfrak{D}_{\min}(\Psi)+1}}{3}$
+  \vspace{0.3em}
+
   \begin{tikzpicture}[
       st/.style={draw=stab,fill=stab!8,rounded corners=4pt,text width=3.15cm,align=center,font=\small,minimum height=1.9cm},
       ar/.style={-{Stealth},very thick,gray!70}]
-    \node[st] (a) at (0,0)    {\textbf{1. Outcomes = codes}\\[2pt]\scriptsize $k$ commuting Paulis split the space into $2^k$ stabilizer codes of dimension $2^{n-k}$};
-    \node[st] (b) at (3.65,0) {\textbf{2. Flat}\\[2pt]\scriptsize overlap with any stabilizer state is $\le2^{-\Dmin}$, so\\ $p(y)\le2^{\,n-k-\Dmin}$};
-    \node[st] (c) at (7.3,0)  {\textbf{3. Many witnesses}\\[2pt]\scriptsize success w.p.\ $\ge\tfrac23$ needs\\ $\#\text{good }y\ \gtrsim\ 2^{\,k-n+\Dmin}$};
-    \node[st,draw=good,fill=good!10] (d) at (10.95,0) {\textbf{4. Guess \& check}\\[2pt]\scriptsize random $y$ $+$ NP verifier;\\ tries $\lesssim2^{\,n-\Dmin}=\mathrm{poly}(n)$};
+    \node[st] (a) at (0,0)    {\textbf{1. Outcomes = codes}};
+    \node[st] (b) at (3.65,0) {\textbf{2. Flat}};
+    \node[st] (c) at (7.3,0)  {\textbf{3. High chance of Success}};
+    \node[st,draw=good,fill=good!10] (d) at (10.95,0) {\textbf{4. Guess \& check}};
     \draw[ar] (a)--(b); \draw[ar] (b)--(c); \draw[ar] (c)--(d);
   \end{tikzpicture}
   \vspace{0.3em}
-  \begin{columns}[T]
-    \column{0.5\textwidth}
-    \small
-    \textbf{Where $\Dmin$ enters:} $p(y)=\Tr(\Pi_y\Psi)$ is a sum of $2^{n-k}$ overlaps $|\braket{s_j|\Psi}|^2$ with stabilizer states, each $\le 2^{-\Dmin}$.
-    \column{0.47\textwidth}
-    \small
-    \textbf{Where $\NP$ enters:} the verifier makes ``many valid outcomes'' useful: we only need to \emph{recognise} a solution, not compute it.
-  \end{columns}
-  \vspace{0.4em}
+
+  \intuition{too much magic $\Rightarrow$ flat outcomes $\Rightarrow$ many witnesses $\Rightarrow$ random search.}
+  
   % \begin{columns}[c]
   %   \column{0.5\textwidth}
   %   \centering
@@ -109,8 +115,6 @@
   %     \item Then a classical coin-flipper finds one just as easily.
   %   \end{itemize}
   % \end{columns}
-  \vspace{0.3em}
-  \intuition{a too-magical state turns the quantum computer into an expensive coin flipper.}
   \note{Remind the audience: Dmin >= n - O(log n) is what Haar-random states satisfy (Theorem 3), so this is a statement about typical states.}
 \end{frame}
 
@@ -142,15 +146,6 @@
       \item Then a classical coin-flipper finds one just as easily.
     \end{itemize}
   \end{columns}
-  % \begin{tikzpicture}[
-  %     st/.style={draw=stab,fill=stab!8,rounded corners=4pt,text width=3.15cm,align=center,font=\small,minimum height=1.9cm},
-  %     ar/.style={-{Stealth},very thick,gray!70}]
-  %   \node[st] (a) at (0,0)    {\textbf{1. Outcomes = codes}\\[2pt]\scriptsize $k$ commuting Paulis split the space into $2^k$ stabilizer codes of dimension $2^{n-k}$};
-  %   \node[st] (b) at (3.65,0) {\textbf{2. Flat}\\[2pt]\scriptsize overlap with any stabilizer state is $\le2^{-\Dmin}$, so\\ $p(y)\le2^{\,n-k-\Dmin}$};
-  %   \node[st] (c) at (7.3,0)  {\textbf{3. Many witnesses}\\[2pt]\scriptsize success w.p.\ $\ge\tfrac23$ needs\\ $\#\text{good }y\ \gtrsim\ 2^{\,k-n+\Dmin}$};
-  %   \node[st,draw=good,fill=good!10] (d) at (10.95,0) {\textbf{4. Guess \& check}\\[2pt]\scriptsize random $y$ $+$ NP verifier;\\ tries $\lesssim2^{\,n-\Dmin}=\mathrm{poly}(n)$};
-  %   \draw[ar] (a)--(b); \draw[ar] (b)--(c); \draw[ar] (c)--(d);
-  % \end{tikzpicture}
   % \vspace{0.6em}
 
   % \begin{columns}[T]
@@ -173,22 +168,32 @@
   \end{block}
   \centering
   \begin{tikzpicture}[x=1.1cm]
-    \shade[left color=stab!40,right color=magic!40] (0,0) rectangle (10,0.5);
-    \fill[good!55] (3.3,0) rectangle (6.7,0.5);
+    % zones, with edges matching the dashed line (x=7.4) and the Thm 3 brace (x=8.7)
+    \fill[stab!35]   (0,0)   rectangle (3.3,0.5);   % too little
+    \fill[good!55]   (3.3,0) rectangle (7.4,0.5);   % useful
+    \fill[magic!55]  (7.4,0) rectangle (10,0.5);    % Haar-typical (Thm 3 band)
     \draw[thick] (0,0) rectangle (10,0.5);
     \node[font=\small] at (0,-0.3) {0}; \node[font=\small] at (10,-0.3) {$n$};
     \node[font=\small,align=center] at (1.6,-0.8) {too little magic\\[-1pt]\scriptsize Gottesman--Knill $\to$ simulable};
     \node[font=\small,align=center,good!70!black] at (5,-0.8) {useful regime\\[-1pt]\scriptsize medium magic + special structure};
-    \node[font=\small,align=center] at (8.4,-0.8) {too much magic\\[-1pt]\scriptsize outcomes $\approx$ random};
-    \node[font=\small] at (5,0.85) {$\Dmin(\Psi)$};
-    \draw[magic,-{Stealth},thick] (9.4,1.55)--(9.4,0.6);
-    \node[magic,font=\scriptsize,anchor=south] at (9.4,1.55) {almost all states};
+    \node[font=\small,align=center] at (8.7,-0.8) {too much magic\\[-1pt]\scriptsize outcomes $\approx$ random};
+    \node[font=\small] at (3.5,1.0) {$\Dmin(\Psi)$};
+    % threshold from Thm 5: everything to the right is useless
+    \draw[dashed,gray] (7.4,-0.1)--(7.4,1.55);
+    \node[font=\scriptsize,gray,anchor=south] at (7.4,1.6) {$n-O(\log n)$};
+    % \draw[stab!80!black,-{Stealth},very thick] (7.4,1.3)--(10,1.3);
+    \draw[decorate,decoration={brace,amplitude=4pt},black,thick] (7.4,1.3)--(10,1.3);
+    \node[black,font=\scriptsize,anchor=south] at (8.75,1.32) {Thm 5: no advantage};
+    % Haar-typical band from Thm 3, sitting inside that region
+    \draw[decorate,decoration={brace,amplitude=4pt},black,thick] (8.7,0.58)--(10,0.58);
+    \node[black,font=\scriptsize,anchor=south] at (9.35,0.78) {Thm 3: almost all states};
+    % \draw[dashed,magic!60] (8.7,0.6)--(8.7,1.3);
+    % \draw[dashed,magic!60] (10,0.6)--(10,1.3);
   \end{tikzpicture}
   \vspace{0.4em}
 
-  \small Same story as entanglement (Gross--Flammia--Eisert, Bremner--Mora--Winter): most states are \emph{too} resourceful to be useful.
-  
-  \vspace{0.4em}
-  \orangebox{Power is not the \emph{amount} of resource, it is its \emph{structure}.}
+  % \small Same story as entanglement (Gross--Flammia--Eisert, Bremner--Mora--Winter): most states are \emph{too} resourceful to be useful.
+  % \vspace{0.4em}
+  % \orangebox{Power is not the \emph{amount} of resource, it is its \emph{structure}.}
   \note{Only intuition for Cor 6: Thm 3 says almost all states have Dmin >= n - 2 log n - 0.63, which satisfies the hypothesis of Thm 5.}
 \end{frame}
