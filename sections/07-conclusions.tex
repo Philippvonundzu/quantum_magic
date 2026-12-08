@@ -16,13 +16,12 @@
     \draw[thick,-{Stealth}] (0,0)--(12.5,0) node[right]{$\Dmin/n$};
     \foreach \x/\l in {0/0,6/0.5,12/1} {\draw (\x,0.18)--(\x,-0.18); \node[font=\footnotesize,anchor=north] at (\x,-0.2) {\l};}
     % ---------- maximum & typical ----------
-    \node[rs,anchor=south,text width=6.3cm,minimum height=1.72cm] (mt) at (9.2,0.45) {};
-    \node[font=\footnotesize\bfseries,anchor=north] at ($(mt.north)+(0,-0.03)$) {maximum \& typical};
-    \draw[stab!50,dashed] ($(mt.north)+(-0.5,-0.45)$) -- ($(mt.south)+(-0.5,0.1)$);
-    \node[font=\footnotesize,align=center,anchor=south] (mxt) at ($(mt.south)+(-1.8,0.1)$) {{\itshape\color{stab!80!black} every state:}\\ $\Dmax\le n$\\ $\LR\le n+2^{-n-1}$};
-    \node[font=\footnotesize,align=center,anchor=south] (tyt) at ($(mt.south)+(1.4,0.1)$) {{\itshape\color{magic} random state:}\\ $\Dmin\ge n-2\log n-0.63$\\[-1pt] {\scriptsize(prob.\ $\ge1-e^{-n^2}$)}};
-    \draw[con,magic!70] (mt.south) ++(1.4,0) -- (11.35,0.16); \fill[magic] (11.35,0) circle (2.4pt);
-    \draw[con,stab!80!black] (mt.south east) ++(-0.22,0) -- (12,0.16); \fill[stab!80!black] (12,0) circle (2.6pt);
+    \node[draw=stab!70,fill=stab!5,rounded corners=3pt,font=\scriptsize,align=center,anchor=south east] at (13.45,0.45)
+    {\textbf{maximum \& typical}\\[1pt]\def\arraystretch{.85}\begin{tabular}{c@{\hspace{5pt}{\color{stab!50}\vrule}\hspace{5pt}}c}
+    {\itshape\color{stab!80!black}every state:} & {\itshape\color{magic}random state:}\\
+    $\Dmax\le n$ & $\Pr\{\Dmin < n-2\log n-0.63\}$\\
+    $\LR\le n+2^{-n-1}$ & $<\exp(-n^2)$\end{tabular}};
+    \foreach \x/\c in {11.35/magic,12/stab} {\fill[\c] (\x,0) circle (2.5pt); \draw[\c,densely dotted] (\x,0)--(\x-2.0,0.45);}
     % ---------- computation ----------
     \fill[magic!70] (11.2,-0.14) rectangle (12,0.14);
     \draw[thick] (11.2,0)--(12,0);
@@ -35,12 +34,12 @@
     \node[rg,anchor=south,text width=5.2cm,execute at begin node={\hyphenpenalty=10000}] (hy) at (2.95,0.45) {{\bfseries hypergraph states}\\[1pt]
        stabilizer $\leftrightarrow$ quadratic $f$\\[1pt]
        $\Dmin\le-2\log\!\big(1-2^{1-n}\chi(f)\big)$\\[1pt]
-       best known explicit $f$: \ $\lesssim0.5\,n$};
+       best known explicit $f$: \ Dmin $\lesssim0.5\,n$};
     \draw[con] (hy.south east) ++(-0.4,0) -- (6,0.16); \fill[good!60!black] (6,0) circle (2.4pt);
     
     % ---------- SPT + best product state ----------
-    \fill[good!70] (1.2,-0.14) rectangle (5.52,0.14);
-    \draw[thick] (1.2,0)--(5.52,0);
+    \fill[good!70] (0.3,-0.14) rectangle (5.52,0.14);
+    \draw[thick] (0.3,0)--(5.52,0);
     \fill[stab] (4.1,0) circle (2.4pt);
     \node[font=\scriptsize,stab!80!black,anchor=north] at (4.1,-0.17) {best product state};
     \node[rg,anchor=north] (spt) at (2.1,-0.8) {{\bfseries SPT phase (Miller--Miyake)}\\[1pt]

@@ -76,7 +76,7 @@
     
     \begin{tikzpicture}[x=0.6cm]
       \shade[left color=stab!40,right color=magic!40] (0,0) rectangle (10,0.55);
-      \fill[good!55] (3.3,0) rectangle (6.7,0.55);
+      \fill[good!55] (0.6,0) rectangle (6.7,0.55);
       \draw[thick] (0,0) rectangle (10,0.55);
       \node[below] at (0,0) {$0$}; \node[below] at (10,0) {$n$};
       \node[font=\small,align=center] at (1.6,-0.9) {too little\\magic};
@@ -122,9 +122,11 @@
       
       \item \textbf{Result:} a hypergraph state
         \[\ket{\Psi_{\mathrm{MM}}}=2^{-n/2}\sum_x(-1)^{f(x)}\ket{x}\]
-        \[f(x)=\sum_{\triangle}x_ux_vx_w=\#\,\text{all-}\!\downarrow\text{ triangles}\]
+        \[f(x)=\sum_{\triangle}x_{centre} \cdot x_a \cdot x_b=\#\,\text{all-}\!\downarrow\text{ triangles}\]
     \end{enumerate}
-    \alert{cubic} $f$ $\Rightarrow$ magic
+    \centering
+    \pause
+    \Large \alert{cubic} $f$ $\Rightarrow$ magic
   \end{columns}
   \note{Hamiltonian: twisted paramagnet H = U(-sum X_v)U^dagger with U = product of all CCZ; each term is X_v times CZ on the ring of edges opposite to v. Symmetry Z2^3: flip all spins of one of the 3 sublattices (square centres, two checkerboard classes of corners). CZ/Z terms would only add quadratic/linear terms: no magic. Clifford magic state => Dmax = Dmin.}
 \end{frame}
@@ -154,21 +156,24 @@
 
     \small (adapted from Fig.\ 3) each shaded cell: one \textcolor{sptred}{\textbf{red}} spin, 8 triangles
     \column{0.6\textwidth}
+    \small\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
     \begin{enumerate}
       \item \textbf{Mark red spins} so that every triangle has exactly one red vertex: \ $s=n/4$ red spins.
       \pause
       \item \textbf{Fix the red spins:} every CCZ loses a leg $\to$ CZ or nothing $\Rightarrow$ the rest is a \emph{stabilizer} state:
         \[\ket{\Psi}=\sum_{r}\ket{r}_{\text{red}}\otimes\ket{\phi_r},\qquad\ket{\phi_r}\in\STAB\]
-        \alert{$\Rightarrow$ all magic sits on the $n/4$ red spins.}
+        \vspace{1pt}{\footnotesize $\ket r=\ket{r_1r_2\dots r_{n/4}}$, $r_c\in\{0,1\}$: one of $2^{n/4}$ red patterns}\\[1pt]
       \pause
-      \item \textbf{Count:} the best single quadratic $g$ that fits all $2^{n/4}$ branches (nonquadraticity) gives
+      \item \textbf{Count:} compare $f$ with the best quadratic $g$:
+        \[f=\sum_{c\ \text{red}}x_c\,\underbrace{q_c(y)}_{\text{ring: quadratic}}\qquad g=\sum_{c\ \text{red}}x_c\,\underbrace{\ell_c(y)}_{\text{only linear}}\]
+        \vspace{-2pt}{\footnotesize $g$ must stay quadratic, so $x_c$ can only multiply a linear $\ell_c$;\ $q_c=\ell_c$ only on about half the inputs ($\tfrac{17}{32}$ in the paper)}
     \end{enumerate}
     \centering
     \begin{tikzpicture}
-      \node[draw=good,fill=good!10,rounded corners,inner sep=6pt,font=\large] {$\Dmin\ \le\ \tfrac n4\big[2-2\log\tfrac{17}{16}\big]\ \approx\ \alert{0.46\,n}$};
+      \node[draw=good,fill=good!10,rounded corners,inner sep=5pt] {$\Dmin\ \le\ \tfrac n4\big[2-2\log\tfrac{17}{16}\big]\ \approx\ \alert{0.46\,n}$};
     \end{tikzpicture}
   \end{columns}
-  \note{Red spins = one checkerboard class of square corners. Cell: red corner + 4 neighbouring corners (shared by 4 cells) + 4 square centres (shared by 2 cells): n = m + m + 2m = 4m. f = sum over red c of x_c * q_c with q_c = ring of 8 edges opposite c. In branch r the function is quadratic; a quadratic of rank 2h agrees with the best quadratic g on a fraction (1+2^-h)/2; paper uses h=4. See notes for the simpler bound D <= n/4.}
+  \note{Red spins = one checkerboard class of square corners. Cell: red corner + 4 neighbouring corners (shared by 4 cells) + 4 square centres (shared by 2 cells): n = m + m + 2m = 4m. f = sum over red c of x_c * q_c with q_c = ring of 8 edges opposite c. In branch r the function is quadratic; a quadratic of rank 2h agrees with the best quadratic g on a fraction (1+2^-h)/2; paper uses h=4.}
 \end{frame}
 
 % ---------------------------------------------------------------------
@@ -193,15 +198,14 @@
     \small
     \begin{enumerate}
       \item \textbf{Remove a vertex} = measure its spin in $Z$ (pin it $\uparrow$ or $\downarrow$): every CCZ through it becomes CZ or nothing.
-      \item \textbf{Measurements cannot create magic:} \ magic after $\le$ magic before.
+      \item \textbf{Measurements cannot create magic:} \\ magic after $\le$ magic before.
       \pause
-      \item \textbf{Remove the red vertices:} disjoint blue squares remain, each $=$ one $CCZ\ket{+++}$ \ ($\log\tfrac{16}{9}\approx0.83$).
+      \item \textbf{Remove the red vertices:}  \\ each blue square $=$ one $CCZ\ket{+++}$ \ ($\log\tfrac{16}{9}\approx0.83$).
       \item \textbf{Count:} $n/8$ squares $\Rightarrow$ \ $\Dmin\ \ge\ \tfrac n8\cdot0.83\approx0.10\,n$.
     \end{enumerate}
     \vspace{0.3em}
-    \pause
-    \textbf{Physics:} cutting a resource with $Z$-measurements is how MBQC works --- the magic you can still dig out is spread through the bulk.
   \end{columns}
+  \pause
   \vspace{0.2em}
   \centering
   \begin{tikzpicture}

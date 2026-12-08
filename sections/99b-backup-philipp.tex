@@ -64,3 +64,201 @@
       \textcolor{magic}{\bfseries Most magical:} $\ket F$ above a face centre ($\Dmin\approx0.34$), $T\ket+$ above an edge ($\Dmin\approx0.23$).};
   \end{tikzpicture}
 \end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Backup: the upper bound in detail}
+  \footnotesize\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}\setlength{\abovedisplayshortskip}{1pt}\setlength{\belowdisplayshortskip}{2pt}
+  \textbf{1. Structure.} Every triangle has exactly one red spin $c$, so
+  \[f(x)=\textstyle\sum_{c\ \text{red}}x_c\,q_c(y),\qquad q_c(y)=\sum_{\text{8 ring edges }ab}y_ay_b\]
+  $y$ = the $3n/4$ non-red spins;\ ring of $c$ = its 4 neighbouring centres + 4 neighbouring corners (an 8-cycle).
+  \vspace{0.15em}
+
+  \textbf{2. Trial stabilizer state.} Replace each ring by its best affine approximation $\ell_c(y)$:\
+  $g(x)=\sum_c x_c\,\ell_c(y)$ is quadratic $\Rightarrow\ \ket{\Psi_g}\in\STAB$.
+  \vspace{0.15em}
+
+  \textbf{3. Overlap.} Summing each red spin out, $\sum_{x_c=0,1}(-1)^{x_c(q_c+\ell_c)}=2\cdot[\,q_c(y)=\ell_c(y)\,]$:
+  \[\langle\Psi_g|\Psi_f\rangle=2^{-n}\textstyle\sum_x(-1)^{f(x)+g(x)}=\Pr_y\big[\,q_c(y)=\ell_c(y)\ \text{for every red }c\,\big]\]
+
+  \textbf{4. One ring.} A quadratic of rank $2h$ agrees with its best affine function on a fraction $\tfrac12(1+2^{-h})$.\ Paper: $h=4\Rightarrow\tfrac{17}{32}$ per red spin.
+  \vspace{0.15em}
+
+  \textbf{5. Result.} $\langle\Psi_g|\Psi_f\rangle\ge\big(\tfrac{17}{32}\big)^{n/4}$, so
+  \[\Dmin\ \le\ -2\log\langle\Psi_g|\Psi_f\rangle\ \le\ \tfrac n4\cdot2\log\tfrac{32}{17}=\tfrac n4\big[2-2\log\tfrac{17}{16}\big]\approx0.46\,n\]
+  {\scriptsize\color{gray}Sharper: the 8-cycle has rank 6 ($h=3$): $\tfrac9{16}$ per red spin $\Rightarrow\approx0.415\,n$.}
+  \note{Rings of neighbouring red spins share spins, so the events in step 3 are not independent; on a 32-qubit torus the joint probability (0.031) is larger than the product (17/32)^8 = 0.0063, so the product is a safe lower estimate. log = log base 2.}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Backup: the lower bound in detail}
+  \footnotesize\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}\setlength{\abovedisplayshortskip}{1pt}\setlength{\belowdisplayshortskip}{2pt}
+  \textbf{1. Blocks.} Blue squares = lower-left corner $(i,j)$ with $i,j$ even: 1 in 4 squares $\Rightarrow$ $S/4=n/8$ blocks.\ Every corner lies in exactly one blue square.
+  \vspace{0.15em}
+
+  \textbf{2. Measure.} $Z$-measure the centres $m$ of all other squares ($3n/8$ spins). A triangle $x_mx_ax_b$ with $x_m$ fixed:\
+  $x_m=0\Rightarrow$ gone,\ $x_m=1\Rightarrow CZ_{ab}$ (Clifford: undo for free).
+  \vspace{0.15em}
+
+  \textbf{3. One block} (centre $c$, corners $1$--$4$ around it):
+  \[f_B=c\,(x_1x_2+x_2x_3+x_3x_4+x_4x_1)=c\,(x_1+x_3)(x_2+x_4)\]
+  CNOTs $y_1=x_1+x_3,\ y_2=x_2+x_4$ (Clifford) give $f_B=c\,y_1y_2$ $\Rightarrow$ block $\cong CCZ\ket{+++}\otimes\ket{+}^{\otimes2}$.
+  \vspace{0.15em}
+
+  \textbf{4. Its magic.} Closest stabilizer state $\ket{+++}$:\ $|\langle{+}{+}{+}|CCZ|{+}{+}{+}\rangle|^2=\big(\tfrac{7-1}{8}\big)^2=\tfrac9{16}$ $\Rightarrow$ $\Dmin=\log\tfrac{16}{9}\approx0.83$.
+  \vspace{0.15em}
+
+  \textbf{5. Add up.} Stabilizer fidelity is multiplicative for products of $\le3$-qubit states (Bravyi et al.\ 2019) $\Rightarrow$ $\Dmin(\text{after})=\tfrac n8\log\tfrac{16}{9}$.
+  \vspace{0.15em}
+
+  \textbf{6. Monotonicity.} $Z$-measurements and Cliffords are free, and every outcome gives the same blocks:
+  \[\Dmin(\Psi_{\mathrm{MM}})\ \ge\ \tfrac n8\log\tfrac{16}{9}\ \approx\ 0.10\,n\]
+  \note{Counting: S squares, n = 2S (S corners + S centres). Blue blocks: S/4 blocks x 5 spins = 5S/4; measured centres 3S/4; total 2S. The CZs created in step 2 can join corners of different blocks; they are Cliffords and are undone before counting.}
+\end{frame}
+
+% =====================================================================
+% Backup: Pauli MBQC, proof of Theorem 5, Corollary 6  (Philipp)
+% =====================================================================
+
+% ---------------------------------------------------------------------
+\begin{frame}{Backup: Pauli MBQC --- the ingredients of the proof}
+  \centering
+  \begin{tikzpicture}[
+      bx/.style={draw,rounded corners=4pt,align=center,font=\small,minimum height=1.05cm,inner sep=4pt},
+      ar/.style={-{Stealth},thick,gray!70}]
+    \node[bx,draw=magic,fill=magic!10] (psi) at (0,0) {resource $\ket\Psi$\\[-1pt]\scriptsize $n$ qubits};
+    \node[bx,draw=stab,fill=stab!10] (pm) at (3.4,0) {commuting\\[-1pt]Paulis $P_1,\dots,P_k$};
+    \node[bx,draw=gray,fill=gray!8] (cl) at (7.75,0) {answer $a(y)$};
+    \node[bx,draw=good,fill=good!10] (ver) at (10.75,0) {$\NP$ verifier};
+    \draw[ar] (psi)--(pm);
+    \draw[ar] (pm)--node[above,font=\scriptsize,text=black]{$y\in\{\pm1\}^k$}(cl);
+    \draw[ar] (cl)--(ver);
+  \end{tikzpicture}
+  \vspace{1.2em}
+
+  \begin{tikzpicture}[ib/.style={rounded corners=4pt,text width=3.6cm,align=center,inner sep=6pt,minimum height=2.15cm,font=\small,anchor=north}]
+    \node[ib,draw=magic,fill=magic!8] at (0,0) {\textbf{\textcolor{magic}{(1) Magic}}\\[6pt]
+      $|\langle s|\Psi\rangle|^2\le2^{-\mathfrak D_{\min}(\Psi)}$\\[2pt] for all $\ket s\in\STAB$\ \ $(\star)$};
+    \node[ib,draw=stab,fill=stab!8] at (4.1,0) {\textbf{\textcolor{stab}{(2) Outcomes}}\\[6pt]
+      $p(y)=\Tr(\Pi_y\Psi)$\\[2pt] $\Pi_y$: projector onto a stabilizer code};
+    \node[ib,draw=good,fill=good!8] at (8.2,0) {\textbf{\textcolor{good!70!black}{(3) Good strings}}\\[6pt]
+      $G=\{\,y:\ a(y)\text{ correct}\,\}$\\[2pt] checkable in poly time ($\NP$)};
+  \end{tikzpicture}
+  \vspace{1.2em}
+
+  \textbf{Goal:} a $\BPP$ algorithm (random, poly time, success $\ge\tfrac23$) that does as well.
+  \note{Only Pauli measurements: by Gottesman--Knill all quantum power must come from Psi. The paper's proof treats the measured Paulis as a fixed commuting set; adaptivity is not modelled explicitly.}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Backup: proof of Theorem 5 (I) --- the outcomes are flat}
+  \begin{alertblock}{Theorem 5}
+    If $\mathfrak D_{\min}(\Psi)\ge n-O(\log n)$, Pauli MBQC with $\ket\Psi$ gives no superpolynomial speedup over $\BPP$ for problems in $\NP$.
+  \end{alertblock}
+  \small\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}
+  \pause
+  \textbf{Step 1: every outcome is a stabilizer code.}\ \ $k$ commuting Paulis halve the space $k$ times:
+  \[\Pi_y=\sum_{j=1}^{2^{\,n-k}}\ket{s_{j,y}}\!\bra{s_{j,y}},\qquad \ket{s_{j,y}}\in\STAB\ \ \text{(stabilized by } y_1P_1,\dots,y_kP_k)\]
+  {\footnotesize\color{gray}Example: $Z\!\otimes\!Z=+1$:\ \ $\Pi=\ket{00}\!\bra{00}+\ket{11}\!\bra{11}$, \ dimension $2^{2-1}=2$.}
+  \pause
+
+  \textbf{Step 2: magic caps every outcome.}\ \ Born rule $+$ Step 1 $+$ $(\star)$ on each of the $2^{n-k}$ terms:
+  \[p(y)=\sum_{j=1}^{2^{\,n-k}}|\langle s_{j,y}|\Psi\rangle|^2\ \le\ 2^{\,n-k}\cdot2^{-\mathfrak D_{\min}}
+    \ =\ \underbrace{2^{-k}}_{\text{fair coins}}\cdot\underbrace{2^{\,n-\mathfrak D_{\min}}}_{\text{peaking factor}}\]
+  \pause
+  \centering
+  \begin{tikzpicture}
+    \node[draw=magic,fill=magic!10,rounded corners,inner sep=4pt,text width=0.92\linewidth,align=center,font=\small]
+      {$\mathfrak D_{\min}\ge n-c\log n$\quad$\Longrightarrow$\quad peaking factor $\le n^c$\\[1pt]
+       no outcome is more than \textbf{poly($n$)} times likelier than under fair coin flips};
+  \end{tikzpicture}
+  \note{The only place where magic enters is (star) in Step 2. Everything afterwards is counting.}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Backup: proof of Theorem 5 (II) --- many good outcomes}
+  \small
+  \textbf{Step 3: success needs many good strings.}\ \ Success probability $\ge\tfrac23$ and Step 2:
+  \[\tfrac23\ \le\ \sum_{y\in G}p(y)\ \le\ |G|\cdot2^{\,n-k-\mathfrak D_{\min}}
+    \quad\Longrightarrow\quad
+    \frac{|G|}{2^k}\ \ge\ \tfrac23\,2^{-(n-\mathfrak D_{\min})}\ \ge\ \frac{2}{3\,n^c}\]
+  \centering
+  \begin{tikzpicture}[x=0.52cm,y=1cm]
+    \foreach \i/\h/\c in {0/0.62/stab!50,1/0.55/good,2/0.6/stab!50,3/0.48/stab!50,4/0.66/good,5/0.58/stab!50,6/0.52/stab!50,7/0.64/good,
+                          8/0.5/stab!50,9/0.61/stab!50,10/0.57/good,11/0.66/stab!50,12/0.49/stab!50,13/0.63/good,14/0.55/stab!50,15/0.6/stab!50}
+      {\fill[\c] (\i,0) rectangle (\i+0.8,\h);}
+    \draw (0,0)--(15.8,0);
+    \draw[magic,thick,dashed] (-0.3,0.75)--(16.1,0.75) node[right,font=\scriptsize,align=left]{cap: $2^{\,n-k-\mathfrak D_{\min}}$};
+    \node[font=\scriptsize,anchor=north] at (7.9,-0.05) {all $2^k$ outcome strings $y$ \quad (\textcolor{good!70!black}{green: $y\in G$})};
+    \node[font=\scriptsize,anchor=east,align=right] at (-0.4,0.35) {$p(y)$};
+  \end{tikzpicture}
+
+  \raggedright
+  No bar can be tall $\Rightarrow$ to collect weight $\tfrac23$, \alert{a $1/\mathrm{poly}(n)$ fraction of all strings must be good.}
+  \pause
+  \vspace{0.4em}
+
+  \textbf{Steps 4--5 (sketch):}\ \ guess $y$ uniformly at random, compute $a(y)$, check it with the $\NP$ verifier; repeat.\\
+  Each try succeeds w.p.\ $\ge\tfrac{2}{3n^c}$ $\Rightarrow$ $t=O(n^c)$ tries suffice $\Rightarrow$ a $\BPP$ algorithm.
+  \vspace{0.3em}
+  \intuition{a too-magical resource makes the quantum device an expensive coin flipper: the verifier does the real work.}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Backup: proof of Theorem 5 (III) --- guess \& check in detail}
+  \small
+  \textbf{Step 4: the classical algorithm} \ ($N$ = input size, $n=\mathrm{poly}(N)$)
+  \begin{enumerate}
+    \item draw $k$ uniform random bits $y$ \ (coin flips instead of measurements),
+    \item compute the candidate answer $a(y)$ and run the poly-time $\NP$ verifier on it,
+    \item if it fails, repeat with fresh random bits, at most $t$ times.
+  \end{enumerate}
+  \pause
+  \textbf{Step 5: how many repetitions?}\ \ With $x:=\tfrac23\,2^{-(n-\mathfrak D_{\min})}\le|G|/2^k$ (Step 3):
+  \[p_{\text{fail}}=\Big(1-\frac{|G|}{2^k}\Big)^t\ \le\ (1-x)^t\ \le\ e^{-xt}\ \stackrel{!}{\le}\ \tfrac13
+    \quad\Longleftarrow\quad t\ \ge\ \frac{\ln3}{x}=3\ln3\cdot2^{\,n-\mathfrak D_{\min}-1}\]
+  $\mathfrak D_{\min}\ge n-c\log n$\ $\Rightarrow$\ $t=O(n^c)$,\ \ runtime $\mathrm{poly}(n)\cdot\mathrm{poly}(N)=\mathrm{poly}(N)$\ $\Rightarrow$\ in $\BPP$. \hfill$\blacksquare$
+  \pause
+  \vspace{0.5em}
+
+  \textbf{Numbers:}\ \ $n=100$, \ $\mathfrak D_{\min}=n-2\log n-0.63\approx86.1$ (typical, Thm 3):
+  \[t\approx3\ln3\cdot2^{12.9}\approx2.6\times10^{4}\ \text{tries}\qquad\text{vs.}\qquad 2^{100}\approx10^{30}\ \text{possible strings}\]
+  \note{Where NP enters: we only need to recognise a good y, not compute it. Without a verifier the guessing strategy would not know when to stop.}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\begin{frame}{Backup: Corollary 6 --- almost no state is useful}
+  \begin{alertblock}{Corollary 6}
+    The fraction of states (Haar measure) that give a nontrivial advantage in Pauli MBQC is exponentially small in $n$.
+  \end{alertblock}
+  \centering
+  \begin{tikzpicture}[x=1.05cm,y=1cm]
+    % axis
+    \shade[left color=stab!35,right color=magic!35] (0,0) rectangle (10,0.35);
+    \draw[thick] (0,0) rectangle (10,0.35);
+    \node[font=\small,anchor=north] at (0,-0.05) {$0$};
+    \node[font=\small,anchor=north] at (10,-0.05) {$n$};
+    \node[font=\small,anchor=west] at (10.15,0.17) {$\mathfrak D_{\min}(\Psi)$};
+    % Gottesman-Knill: D_min = 0
+    \fill[stab] (0,0) rectangle (0.18,0.35);
+    \draw[stab,thick,-{Stealth}] (0.09,1.0)--(0.09,0.43);
+    \node[stab!80!black,font=\scriptsize,align=left,anchor=south west] at (-0.2,1.0) {$\mathfrak D_{\min}=0$: Gottesman--Knill\\ $\Rightarrow$ classically simulable};
+    % useful window
+    \draw[good!70!black,thick,decorate,decoration={brace,amplitude=4pt,mirror}] (1.0,-0.12)--(4.6,-0.12);
+    \node[good!70!black,font=\scriptsize,align=center,anchor=north] at (2.8,-0.3) {possible advantage: structured states\\(e.g.\ Miller--Miyake, $0.10n$--$0.46n$)};
+    % excluded high-magic region (Theorem 5)
+    \fill[magic!25,opacity=0.8] (8.6,0) rectangle (10,0.35);
+    \draw[magic,very thick] (8.6,-0.15)--(8.6,1.45);
+    \node[draw=magic,fill=magic!10,rounded corners,very thick,text width=4.1cm,align=center,font=\small,anchor=south] (t5) at (8.4,1.45)
+      {\textbf{Theorem 5:} \ $\mathfrak D_{\min}\ge n-O(\log n)$\\ $\Rightarrow$ no speedup over $\BPP$};
+    \node[font=\scriptsize,magic!80!black,anchor=north] at (8.6,-0.15) {$n-O(\log n)$};
+    % Haar distribution (Theorem 3)
+    \draw[magic!80!black,thick,fill=magic!40,domain=8.7:10,samples=60,smooth] plot (\x,{0.35+1.05*exp(-((\x-9.55)/0.17)^2)}) -- (10,0.35) -- (8.7,0.35);
+    \node[font=\scriptsize,align=right,anchor=east] (h) at (7.9,1.0) {Haar-random states\\(Theorem 3)};
+    \draw[-{Stealth},gray] (h.east)--(9.3,0.95);
+  \end{tikzpicture}
+  \par\vspace{0.1em}
+  \footnotesize
+  \raggedright
+  \textbf{Proof:}\ \ \textbf{Thm 3:} $\Pr\{\mathfrak D_{\min}<n-2\log n-0.63\}<e^{-n^2}$ \ \ $\Rightarrow$\ \ almost every state is in the orange region, where \textbf{Thm 5} applies.\\
+  $\Rightarrow$ advantage is possible only for a fraction $<e^{-n^2}$ of states. \hfill$\blacksquare$
+\end{frame}
