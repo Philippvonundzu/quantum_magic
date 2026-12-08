@@ -6,8 +6,8 @@
 % =====================================================================
 
 \begin{frame}{Upper bounds: magic is at most $\approx n$}
-  \begin{columns}[T]
-    \column{0.5\textwidth}
+  % \begin{columns}[T]
+  %   \column{0.5\textwidth}
     \centering
     \begin{theorem}{$\textmd{On an n-qubit system} \max_\rho \mathfrak{D}_{\max}(\rho)\le n$}\end{theorem}
     \pause
@@ -27,43 +27,45 @@
 
       % braces underneath
       \draw[decorate,decoration={brace,amplitude=4pt,mirror},magic,thick]
-        (1.55,-.5)--(2.55,-.5) node[midway,below=5pt,font=\scriptsize,magic]{magic};
+        (1.55,-.5)--(2.6,-.5) node[midway,below=5pt,font=\scriptsize,magic]{magic};
       \draw[decorate,decoration={brace,amplitude=4pt,mirror},gray,thick]
-        (0.3,-1.4)--(2.6,-1.4) node[midway,below=5pt,font=\scriptsize,gray]{coherence $\le n$};
+        (0.3,-1.2)--(2.6,-1.2) node[midway,below=5pt,font=\scriptsize,gray]{coherence};
     \end{tikzpicture}
 
     \begin{itemize}
+      \item For coherence, diagonal states are free
       \item STAB $\supset$ diagonal states
-      \item Distance to diagonal states $=$ \emph{coherence} $\le$ $n$ for $n$ qubits.
-      \item Therefore, $\mathfrak{D}_{\max}(\rho)\le n$ for any $n$-qubit state $\rho$.
+      \item For coherence, $\mathfrak{D}_{\max}(\rho)\le n$
+      \item Therefore, for magic$\mathfrak{D}_{\max}(\rho)\le n$ 
     \end{itemize}
-    \pause
-    \column{0.47\textwidth}
-    \centering
-    \begin{theorem}{$\textmd{For any n-qubit state }\rho,R(\rho)\le\sqrt{2^n(2^n+1)}.\textmd{Therefore,} \max_\rho \LR(\rho)\le n+2^{-n-1}$}\end{theorem}
-    \pause
-    \begin{tikzpicture}[scale=1.0]
-      % centre = identity
-      \fill[black] (0,0) circle (3pt);
-      \node[font=\scriptsize,anchor=north] at (0,-0.15) {$I$};
-      % five spokes (n=2: 2^n+1=5 stabilizer groups)
-      \foreach \k/\c in {0/stab,1/magic,2/good,3/stab!60,4/magic!70} {
-        \pgfmathsetmacro\a{90+72*\k}
-        \draw[\c,line width=2pt] (0,0)--(\a:1.9);
-        \foreach \r in {0.7,1.3,1.9} {\fill[\c] (\a:\r) circle (2pt);}
-        \node[\c,font=\scriptsize,anchor=center] at (\a:2.3) {$G_{\k}$};
-      }
-      \node[font=\scriptsize,align=center,gray] at (0,-2.9)
-        {each spoke = one stabilizer group (dots = its Paulis)\\ spokes share only $I$ and together cover all of $\mathcal P_n$};
-    \end{tikzpicture}
+    % \pause
+  %   \column{0.47\textwidth}
+  %   \centering
+  %   \begin{theorem}{$\textmd{For any n-qubit state }\rho,R(\rho)\le\sqrt{2^n(2^n+1)}.\textmd{Therefore,} \max_\rho \LR(\rho)\le n+2^{-n-1}$}\end{theorem}
+  %   \pause
+  %   \begin{tikzpicture}[scale=1.0]
+  %     % centre = identity
+  %     \fill[black] (0,0) circle (3pt);
+  %     \node[font=\scriptsize,anchor=north] at (0,-0.15) {$I$};
+  %     % five spokes (n=2: 2^n+1=5 stabilizer groups)
+  %     \foreach \k/\c in {0/stab,1/magic,2/good,3/stab!60,4/magic!70} {
+  %       \pgfmathsetmacro\a{90+72*\k}
+  %       \draw[\c,line width=2pt] (0,0)--(\a:1.9);
+  %       \foreach \r in {0.7,1.3,1.9} {\fill[\c] (\a:\r) circle (2pt);}
+  %       \node[\c,font=\scriptsize,anchor=center] at (\a:2.3) {$G_{\k}$};
+  %     }
+  %     \node[font=\scriptsize,align=center,gray] at (0,-2.9)
+  %       {each spoke = one stabilizer group (dots = its Paulis)\\ spokes share only $I$ and together cover all of $\mathcal P_n$};
+  %   \end{tikzpicture}
 
-    % \raggedright\small Stabilizer states contain complete sets of mutually unbiased bases $\Rightarrow$ they cover state space \emph{evenly}; every state is close to a cheap stabilizer mixture.
-  \end{columns}
+  %   % \raggedright\small Stabilizer states contain complete sets of mutually unbiased bases $\Rightarrow$ they cover state space \emph{evenly}; every state is close to a cheap stabilizer mixture.
+  % \end{columns}
   \note{Thm 2 proof: LP duality + Pauli group splits into 2^n+1 stabilizer groups (backup slide). Contrast coherence where LR is infinite.}
 \end{frame}
 
 
 \begin{frame}{Theorem 3: randomly chosen states are almost maximally magical}
+  \setcounter{theorem}{2}
     \begin{theorem}
 Let $|\psi\rangle$ be a random $n$-qubit state drawn from the Haar measure. Then for any $n \geq 6$,
 \begin{equation}
