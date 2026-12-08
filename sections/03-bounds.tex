@@ -8,29 +8,56 @@
 \begin{frame}{Upper bounds: magic is at most $\approx n$}
   \begin{columns}[T]
     \column{0.5\textwidth}
-    \begin{block}{Theorem 1: \ $\Dmax(\rho)\le n$}\end{block}
     \centering
-    \begin{tikzpicture}[scale=1.05]
-      \minipoly
-      \draw[good!70!black,line width=2.2pt] (90:0.95)--(270:0.95);
-      \fill[stab] (90:0.95) circle (2pt) node[above,font=\scriptsize]{$\ket{0\cdots0}$};
-      \fill[stab] (270:0.95) circle (2pt) node[below,font=\scriptsize]{$\ket{1\cdots1}$};
-      \node[good!70!black,font=\scriptsize,align=left,anchor=west] at (0.15,0.1) {diagonal\\(classical)\\states};
+    \begin{theorem}{$\textmd{On an n-qubit system} \max_\rho \mathfrak{D}_\max(\rho)\le n$}\end{theorem}
+    \pause
+    \begin{tikzpicture}[scale=1.1]
+      % STAB (big free set) and diagonal states (small free set inside it)
+      \draw[stab,thick,fill=stab!12] (0,0) ellipse (1.5 and 1.0);
+      \draw[good!70!black,thick,fill=good!20] (-0.4,0) ellipse (0.7 and 0.4);
+      \node[stab,font=\scriptsize\bfseries,anchor=south] at (0,0.62) {STAB};
+      \node[good!60!black,font=\scriptsize,align=center] at (-0.4,0) {diagonal\\states};
+
+      % the state rho, outside STAB
+      \fill[magic] (2.6,0) circle (2.2pt) node[above,font=\small]{$\rho$};
+
+      % the two distances, along the same line
+      \draw[magic,very thick,-{Stealth}] (2.55,0)--(1.55,0);
+      \draw[gray,thick,dashed,-{Stealth}] (1.5,0)--(0.35,0);
+
+      % braces underneath
+      \draw[decorate,decoration={brace,amplitude=4pt,mirror},magic,thick]
+        (1.55,-.5)--(2.55,-.5) node[midway,below=5pt,font=\scriptsize,magic]{magic};
+      \draw[decorate,decoration={brace,amplitude=4pt,mirror},gray,thick]
+        (0.3,-1.4)--(2.6,-1.4) node[midway,below=5pt,font=\scriptsize,gray]{coherence $\le n$};
     \end{tikzpicture}
 
-    \raggedright\small STAB contains every \emph{diagonal} state $\Rightarrow$ magic $\le$ coherence, whose maximum is $n$.
+    \begin{itemize}
+      \item STAB $\supset$ diagonal states
+      \item Distance to diagonal states $=$ \emph{coherence} $\le$ $n$ for $n$ qubits.
+      \item Therefore, $\mathfrak{D}_\max(\rho)\le n$ for any $n$-qubit state $\rho$.
+    \end{itemize}
+    \pause
     \column{0.47\textwidth}
-    \begin{block}{Theorem 2: \ $\LR(\rho)\le n+2^{-n-1}$}\end{block}
     \centering
-    \begin{tikzpicture}[scale=0.85]
-      \draw[gray!60,fill=gray!6] (0,0) circle (1.25);
-      \foreach \a in {0,30,...,330}{\fill[stab] (\a:1.25) circle (2.2pt);}
-      \fill[magic] (15:1.25) circle (2.2pt);
-      \node[magic,font=\scriptsize,anchor=west] at (15:1.32) {any $\rho$};
-      \node[font=\scriptsize,align=center] at (0,0) {stabilizer states\\evenly spread\\(2-design)};
+    \begin{theorem}{$\textmd{For any n-qubit state }\rho,R(\rho)\le\sqrt{2^n(2^n+1)}.\textmd{Therefore,} \max_\rho \LR(\rho)\le n+2^{-n-1}$}\end{theorem}
+    \pause
+    \begin{tikzpicture}[scale=1.0]
+      % centre = identity
+      \fill[black] (0,0) circle (3pt);
+      \node[font=\scriptsize,anchor=north] at (0,-0.15) {$I$};
+      % five spokes (n=2: 2^n+1=5 stabilizer groups)
+      \foreach \k/\c in {0/stab,1/magic,2/good,3/stab!60,4/magic!70} {
+        \pgfmathsetmacro\a{90+72*\k}
+        \draw[\c,line width=2pt] (0,0)--(\a:1.9);
+        \foreach \r in {0.7,1.3,1.9} {\fill[\c] (\a:\r) circle (2pt);}
+        \node[\c,font=\scriptsize,anchor=center] at (\a:2.3) {$G_{\k}$};
+      }
+      \node[font=\scriptsize,align=center,gray] at (0,-2.9)
+        {each spoke = one stabilizer group (dots = its Paulis)\\ spokes share only $I$ and together cover all of $\mathcal P_n$};
     \end{tikzpicture}
 
-    \raggedright\small Stabilizer states contain complete sets of mutually unbiased bases $\Rightarrow$ they cover state space \emph{evenly}; every state is close to a cheap stabilizer mixture.
+    % \raggedright\small Stabilizer states contain complete sets of mutually unbiased bases $\Rightarrow$ they cover state space \emph{evenly}; every state is close to a cheap stabilizer mixture.
   \end{columns}
   \note{Thm 2 proof: LP duality + Pauli group splits into 2^n+1 stabilizer groups (backup slide). Contrast coherence where LR is infinite.}
 \end{frame}
